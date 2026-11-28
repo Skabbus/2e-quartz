@@ -8,6 +8,7 @@ class_group:
 ability:
   - Intelligence
 check_modifier: -2
+nwp_cost: "1"
 ---
 
 **Cartography**

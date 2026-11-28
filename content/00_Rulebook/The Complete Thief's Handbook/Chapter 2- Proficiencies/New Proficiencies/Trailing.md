@@ -6,6 +6,7 @@ type:
 class_group: Rogue
 ability:
   - Dexterity
+nwp_cost: "1"
 ---
 
 **Trailing**

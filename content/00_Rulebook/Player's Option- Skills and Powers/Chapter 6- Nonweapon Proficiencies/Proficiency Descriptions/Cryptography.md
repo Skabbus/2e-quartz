@@ -10,6 +10,7 @@ ability:
   - Intelligence
   - Wisdom
 check_modifier: 0
+nwp_cost: "1"
 ---
 
 **Cryptography**

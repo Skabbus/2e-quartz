@@ -9,6 +9,7 @@ class_group:
   - Wizard
 ability: Intelligence
 check_modifier: -2
+nwp_cost: "1"
 ---
 
 **Navigation**

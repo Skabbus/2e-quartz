@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="nocturne">
+  <title>AD&amp;D 2e Digital DM Screen — Torrak &amp; Abarin</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne palette: Prussian midnight & parchment ivory */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Semantic tokens harmonized with Nocturne */
+      --positive: #52d19c;
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --warning: #e09f5f;
+      --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'JetBrains Mono', ui-monospace, monospace;
+
+      /* Dashboard / Focused Tool Type Scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Radii & effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+
+      /* Spacing scale (4pt base) */
+      --space-xxs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Hero header with celestial brass radial wash */
+    .hero-header {
+      background-color: var(--surface-container-low);
+      background-image: var(--brass-glow);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+    .search-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .search-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="search"],
+    select {
+      font-family: inherit;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 2.75rem;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    input:hover, select:hover {
+      border-color: var(--tertiary);
+    }
+    button {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      min-height: 2.75rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    button:hover {
+      background: var(--outline-variant);
+      border-color: var(--primary);
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .btn-ghost:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+
+    /* Quick Calculators Dock */
+    .calc-toggle-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .calc-grid.is-collapsed {
+      display: none;
+    }
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--on-primary-container);
+      margin: 0;
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .kpi-big {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .form-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+      align-items: end;
+    }
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .check-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 2.25rem;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .check-chip input {
+      accent-color: var(--primary);
+      margin: 0;
+      width: 1rem;
+      height: 1rem;
+      cursor: pointer;
+    }
+    .check-chip:has(input:checked) {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Main Tabs Navigation */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--hairline-strong);
+      padding-bottom: var(--space-sm);
+    }
+    .tab-btn {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 2.75rem;
+      border-radius: var(--rounded);
+    }
+    .tab-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .match-badge {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded-full);
+      padding: 0 var(--space-xs);
+      font-size: 0.7rem;
+      line-height: 1.4;
+      display: none;
+    }
+    .match-badge.has-matches {
+      display: inline-block;
+    }
+
+    /* Tab Content Grid */
+    .tab-panel {
+      display: none;
+      gap: var(--space-md);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.is-active {
+      display: grid;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .masonry-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .asym-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .full-span {
+      grid-column: 1 / -1;
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline-strong);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    tbody tr:hover {
+      background: var(--surface-container-high);
+    }
+    tr.is-hidden {
+      display: none;
+    }
+    .num {
+      text-align: right;
+      font-family: var(--font-label);
+      white-space: nowrap;
+    }
+    .center {
+      text-align: center;
+      font-family: var(--font-label);
+    }
+    .mono {
+      font-family: var(--font-label);
+    }
+
+    /* Badges & Semantic tags */
+    .tag {
+      display: inline-block;
+      padding: var(--space-xxs) var(--space-xs);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .tag-gold {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .tag-sky {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+    .tag-good {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border: 1px solid color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .tag-warn {
+      background: var(--warning-tint);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .tag-deadly {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 40%, transparent);
+      font-weight: 600;
+    }
+
+    /* Turning interactive highlight */
+    .turn-cell {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .turn-cell.is-selected {
+      background: var(--brass-tint);
+      outline: 1px solid var(--primary);
+      font-weight: 600;
+    }
+    .turn-col-active {
+      background: color-mix(in srgb, var(--tertiary) 8%, transparent);
+    }
+
+    /* Economy Filter & Receipt */
+    .econ-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-pill {
+      min-height: 2.35rem;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+    }
+    .filter-pill.is-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .econ-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-bottom: var(--hairline);
+      font-size: 0.85rem;
+    }
+    .mini-btn {
+      min-height: 1.85rem;
+      padding: var(--space-xxs) var(--space-xs);
+      font-size: 0.7rem;
+    }
+
+    /* Rules list styling */
+    .rule-list {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+    .rule-list strong {
+      color: var(--on-surface);
+    }
+    .search-banner {
+      display: none;
+      background: var(--surface-container-high);
+      border: 1px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .search-banner.is-visible {
+      display: flex;
+    }
+    .empty-msg {
+      padding: var(--space-md);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-align: center;
+    }
+
+    @media (max-width: 1024px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .masonry-2, .asym-grid, .econ-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); }
+      .hero-header { grid-template-columns: 1fr; padding: var(--space-md); }
+      .form-grid-3, .form-grid-2 { grid-template-columns: 1fr; }
+      .form-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER + GLOBAL SEARCH -->
+    <header class="hero-header">
+      <div>
+        <h1 class="title">Digital DM Screen — <em>AD&amp;D 2nd Edition</em></h1>
+        <div class="deck-brass">Kampanjupplaga · Torrak &amp; Abarin · Regler, Tabeller &amp; Ekonomi</div>
+      </div>
+      <div class="search-wrap">
+        <label for="global-search" class="field-label">
+          <span>Globalt realtidssök (alla flikar, regler &amp; priser)</span>
+          <span id="search-count" class="coord-label"></span>
+        </label>
+        <div class="search-row">
+          <input type="search" id="global-search" placeholder="Sök t.ex. 'full plate', 'ghoul', 'poison', 'brygga', 'horse', 'parry'…" oninput="handleGlobalSearch(this.value)">
+          <button type="button" class="btn-ghost" onclick="clearGlobalSearch()">Rensa</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="search-banner" class="search-banner" role="status" aria-live="polite">
+      <span id="search-banner-text" class="mono"></span>
+      <button type="button" class="mini-btn btn-ghost" onclick="clearGlobalSearch()">Visa allt</button>
+    </div>
+
+    <!-- CALCULATORS TOGGLE + DOCK -->
+    <section aria-label="Interaktiva kalkylatorer">
+      <div class="calc-toggle-bar">
+        <span class="coord-label">Spelledarens Snabbverktyg — Livekalkylatorer</span>
+        <div class="chip-wrap">
+          <button type="button" id="toggle-calcs-btn" class="btn-ghost" onclick="toggleCalculators()">Dölj kalkylatorer</button>
+        </div>
+      </div>
+
+      <div id="calc-grid" class="calc-grid" style="margin-top: var(--space-sm);">
+        <!-- 1. THAC0 & Träffräknare -->
+        <article class="panel">
+          <h2 class="panel-title">
+            <span>THAC0 &amp; Träffräknare</span>
+            <span class="tag tag-gold">1d20</span>
+          </h2>
+          <div class="form-grid-3">
+            <div class="input-group">
+              <label for="thaco-val" class="field-label">Anfallarens THAC0</label>
+              <input type="number" id="thaco-val" min="1" max="20" value="20" oninput="calcThac0()">
+            </div>
+            <div class="input-group">
+              <label for="target-ac" class="field-label">Målets AC</label>
+              <input type="number" id="target-ac" min="-10" max="10" value="6" oninput="calcThac0()">
+            </div>
+            <div class="input-group">
+              <label for="armor-type-mod" class="field-label">Vapen vs Rustning</label>
+              <select id="armor-type-mod" onchange="calcThac0()">
+                <option value="0">Ingen (0)</option>
+                <option value="4">+4 (t.ex. Slash vs Full plate)</option>
+                <option value="3">+3 (t.ex. Slash vs Plate)</option>
+                <option value="2">+2 (t.ex. Slash vs Chain)</option>
+                <option value="1">+1 (t.ex. Pierce vs Scale)</option>
+                <option value="-2">-2 (t.ex. Bludg vs Chain)</option>
+              </select>
+            </div>
+          </div>
+          <div class="chip-wrap" id="thac0-mods">
+            <label class="check-chip"><input type="checkbox" value="2" onchange="calcThac0()">Charge (+2)</label>
+            <label class="check-chip"><input type="checkbox" value="2" onchange="calcThac0()">Bakifrån (+2)</label>
+            <label class="check-chip"><input type="checkbox" value="1" onchange="calcThac0()">Flank (+1)</label>
+            <label class="check-chip"><input type="checkbox" value="1" onchange="calcThac0()">Högre mark (+1)</label>
+            <label class="check-chip"><input type="checkbox" value="4" onchange="calcThac0()">Prone närstrid (+4)</label>
+            <label class="check-chip"><input type="checkbox" value="-4" onchange="calcThac0()">Prone avstånd (-4)</label>
+            <label class="check-chip"><input type="checkbox" value="-2" onchange="calcThac0()">Medelavstånd (-2)</label>
+            <label class="check-chip"><input type="checkbox" value="-5" onchange="calcThac0()">Långt avstånd (-5)</label>
+            <label class="check-chip"><input type="checkbox" value="-4" onchange="calcThac0()">Mörker/Osynlig (-4)</label>
+            <label class="check-chip"><input type="checkbox" value="-4" onchange="calcThac0()">Skydd 50% (-4)</label>
+          </div>
+          <div class="observation-well">
+            <div class="kpi-row">
+              <div>
+                <div class="coord-label">Nödvändigt slag (1d20)</div>
+                <div id="thac0-needed" class="kpi-big">14+</div>
+              </div>
+              <div style="text-align: right;">
+                <div id="thac0-chance" class="tag tag-sky">35% träff</div>
+                <div id="thac0-mod-sum" class="kpi-sub" style="margin-top: var(--space-xs);">Mod: +0</div>
+              </div>
+            </div>
+            <div class="kpi-row" style="padding-top: var(--space-xs); border-top: var(--hairline);">
+              <button type="button" class="btn-primary mini-btn" onclick="rollThac0()">Slå 1d20</button>
+              <span id="thac0-roll-out" class="kpi-sub">Redo för anfallsslag</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Moralkalkylator -->
+        <article class="panel">
+          <h2 class="panel-title">
+            <span>Moralkalkylator</span>
+            <span class="tag tag-sky">2d10 &le; Moral</span>
+          </h2>
+          <div class="form-grid-2">
+            <div class="input-group">
+              <label for="morale-base" class="field-label">Basmoral (2–20)</label>
+              <select id="morale-base" onchange="calcMorale()">
+                <option value="6">5–7 (Otränad / Pöbel — 6)</option>
+                <option value="8">8 (Milis / Brinkbröder — 8)</option>
+                <option value="10" selected>10 (Normal soldat / Vakt — 10)</option>
+                <option value="12">12 (Veteran / Gamla Stålet — 12)</option>
+                <option value="14">14 (Elit / Kel-riddare — 14)</option>
+                <option value="16">16 (Fanatiker / Hög lojalitet — 16)</option>
+                <option value="20">20 (Odöd / Konstrukt — Orädd)</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="morale-custom" class="field-label">Egen justering</label>
+              <input type="number" id="morale-custom" value="0" min="-10" max="10" oninput="calcMorale()">
+            </div>
+          </div>
+          <div class="chip-wrap" id="morale-mods">
+            <label class="check-chip"><input type="checkbox" value="-4" onchange="calcMorale()">Ledare död (-4)</label>
+            <label class="check-chip"><input type="checkbox" value="-2" onchange="calcMorale()">25% förluster (-2)</label>
+            <label class="check-chip"><input type="checkbox" value="-4" onchange="calcMorale()">50% förluster (-4)</label>
+            <label class="check-chip"><input type="checkbox" value="-2" onchange="calcMorale()">Överraskad (-2)</label>
+            <label class="check-chip"><input type="checkbox" value="-2" onchange="calcMorale()">Underlägsen (-2)</label>
+            <label class="check-chip"><input type="checkbox" value="-3" onchange="calcMorale()">Magi / Skräck (-3)</label>
+            <label class="check-chip"><input type="checkbox" value="2" onchange="calcMorale()">Försvarar hemmet (+2)</label>
+            <label class="check-chip"><input type="checkbox" value="1" onchange="calcMorale()">Ledare manar på (+1)</label>
+          </div>
+          <div class="observation-well">
+            <div class="kpi-row">
+              <div>
+                <div class="coord-label">Justerat målvärde</div>
+                <div id="morale-target" class="kpi-big">10</div>
+              </div>
+              <div style="text-align: right;">
+                <div id="morale-pct" class="tag tag-good">55% håller</div>
+                <div id="morale-mod-sum" class="kpi-sub" style="margin-top: var(--space-xs);">Mod: +0</div>
+              </div>
+            </div>
+            <div class="kpi-row" style="padding-top: var(--space-xs); border-top: var(--hairline);">
+              <button type="button" class="btn-primary mini-btn" onclick="rollMorale()">Slå 2d10</button>
+              <span id="morale-roll-out" class="kpi-sub">Slå lika med eller under för att hålla stånd</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Mynt- & Valutaräknare -->
+        <article class="panel">
+          <h2 class="panel-title">
+            <span>Mynt- &amp; Valutaräknare</span>
+            <span class="tag tag-gold">1 gp = 10 sp = 100 cp</span>
+          </h2>
+          <div class="form-grid-5">
+            <div class="input-group">
+              <label for="coin-cp" class="field-label">Koppar (cp)</label>
+              <input type="number" id="coin-cp" min="0" value="0" oninput="calcCoins()">
+            </div>
+            <div class="input-group">
+              <label for="coin-sp" class="field-label">Silver (sp)</label>
+              <input type="number" id="coin-sp" min="0" value="0" oninput="calcCoins()">
+            </div>
+            <div class="input-group">
+              <label for="coin-ep" class="field-label">Electrum</label>
+              <input type="number" id="coin-ep" min="0" value="0" oninput="calcCoins()">
+            </div>
+            <div class="input-group">
+              <label for="coin-gp" class="field-label">Guld (gp)</label>
+              <input type="number" id="coin-gp" min="0" value="1" oninput="calcCoins()">
+            </div>
+            <div class="input-group">
+              <label for="coin-pp" class="field-label">Platina</label>
+              <input type="number" id="coin-pp" min="0" value="0" oninput="calcCoins()">
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="input-group">
+              <label for="conv-amount" class="field-label">Snabbkonvertera belopp</label>
+              <input type="number" id="conv-amount" min="0" value="250" oninput="calcQuickConvert()">
+            </div>
+            <div class="input-group">
+              <label for="conv-unit" class="field-label">Från myntslag</label>
+              <select id="conv-unit" onchange="calcQuickConvert()">
+                <option value="1">cp (Koppar)</option>
+                <option value="10">sp (Silver)</option>
+                <option value="50">ep (Electrum)</option>
+                <option value="100" selected>gp (Guld)</option>
+                <option value="500">pp (Platina)</option>
+              </select>
+            </div>
+          </div>
+          <div class="observation-well">
+            <div class="kpi-row">
+              <div>
+                <div class="coord-label">Pungens totalvärde</div>
+                <div id="coin-total-gp" class="kpi-big">1.00 gp</div>
+              </div>
+              <div style="text-align: right;">
+                <span id="coin-total-cp" class="tag tag-gold">100 cp</span>
+                <div id="coin-weight" class="kpi-sub" style="margin-top: var(--space-xs);">Vikt: 0.02 lb (50/lb)</div>
+              </div>
+            </div>
+            <div id="quick-conv-out" class="kpi-sub" style="padding-top: var(--space-xs); border-top: var(--hairline);">
+              250 gp = 25 000 cp · 2 500 sp · 500 ep · 50 pp
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MAIN TABS -->
+    <nav class="tabs-nav" role="tablist" aria-label="DM Screen-sektioner">
+      <button type="button" role="tab" aria-selected="true" class="tab-btn is-active" data-tab="combat" onclick="switchTab('combat')">
+        <span>1. Strid &amp; Initiativ</span>
+        <span class="match-badge" id="badge-combat"></span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="movement" onclick="switchTab('movement')">
+        <span>2. Förflyttning &amp; Överraskning</span>
+        <span class="match-badge" id="badge-movement"></span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="turning" onclick="switchTab('turning')">
+        <span>3. Turning Undead &amp; Skräck</span>
+        <span class="match-badge" id="badge-turning"></span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="saves" onclick="switchTab('saves')">
+        <span>4. Gifter, Skador &amp; Saves</span>
+        <span class="match-badge" id="badge-saves"></span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="economy" onclick="switchTab('economy')">
+        <span>5. Ekonomi &amp; Prislistor</span>
+        <span class="match-badge" id="badge-economy"></span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="environment" onclick="switchTab('environment')">
+        <span>6. Miljö, Sikt &amp; Vildmark</span>
+        <span class="match-badge" id="badge-environment"></span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: STRID & INITIATIV -->
+    <section id="tab-combat" class="tab-panel is-active" role="tabpanel">
+      <div class="asym-grid">
+        <article class="panel">
+          <h2 class="panel-title"><span>Stridsrundans faser &amp; Tidsskala</span><span class="tag tag-sky">1 runda = 1 min</span></h2>
+          <ul class="rule-list">
+            <li><strong>Tidsskalan:</strong> 1 Turn = 10 minuter (10 rundor) · 1 Runda = 1 minut (10 segment) · 1 Segment = 6 sekunder.</li>
+            <li><strong>1. Surprise:</strong> Vid nytt möte eller bakhåll slås 1d10 (se Flik 2).</li>
+            <li><strong>2. Deklarera handlingar:</strong> Spelledare och spelare deklarerar avsikter (besvärjelse, avstånd, närstrid, flykt) innan initiativ slås.</li>
+            <li><strong>3. Initiativ (1d10):</strong> Lägst vinner och agerar först. Lägg till vapnets Speed Factor, besvärjelsens Casting Time eller tabellmodifikationer nedan.</li>
+            <li><strong>4. Upplösning:</strong> Utför handlingar i stigande ordning. Skadade magiker som tar skada före sin tur förlorar besvärjelsen.</li>
+            <li><strong>5. Moralkontroll:</strong> Slå 2d10 &le; Moral vid 25%/50% förluster eller fallen ledare.</li>
+          </ul>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Opportunity Attacks (AoO / runda) &amp; Immunitet</h3>
+          <div class="table-scroll">
+            <table class="searchable-table" data-tab="combat">
+              <thead><tr><th>Typ / HD</th><th>AoO eller Effekt</th><th>Anmärkning</th></tr></thead>
+              <tbody>
+                <tr><td>Warriors (Krigare)</td><td class="mono">3 + 1 / 5 levels</td><td>T.ex. 3 på lvl 1–4, 4 på lvl 5–9</td></tr>
+                <tr><td>Others (Övriga klasser)</td><td class="mono">1 + 1 / 5 levels</td><td>Präster, Tjuvar, Magiker</td></tr>
+                <tr><td>Monsters</td><td class="mono">3 + 1 / 5 HD</td><td>Baserat på Hit Dice</td></tr>
+                <tr><td>Monster 4+1 HD eller mer</td><td class="tag-gold mono">Träffar som +1 vapen</td><td>HD vs Magisk immunitet</td></tr>
+                <tr><td>Monster 6+2 HD eller mer</td><td class="tag-gold mono">Träffar som +2 vapen</td><td>HD vs Magisk immunitet</td></tr>
+                <tr><td>Monster 8+3 HD eller mer</td><td class="tag-gold mono">Träffar som +3 vapen</td><td>HD vs Magisk immunitet</td></tr>
+                <tr><td>Monster 10+4 HD eller mer</td><td class="tag-gold mono">Träffar som +4 vapen</td><td>HD vs Magisk immunitet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2 class="panel-title"><span>Initiativmodifikationer (1d10)</span><span class="tag tag-gold">Lägst är snabbast</span></h2>
+          <div class="table-scroll" style="max-height: 390px;">
+            <table class="searchable-table" data-tab="combat">
+              <thead><tr><th>Handling / Situation</th><th class="num">Mod</th><th>Kategori</th></tr></thead>
+              <tbody>
+                <tr><td>Rörelse: Tiny</td><td class="num">0</td><td>Storlek</td></tr>
+                <tr><td>Rörelse: Small / Medium</td><td class="num">+3</td><td>Storlek</td></tr>
+                <tr><td>Rörelse: Large</td><td class="num">+6</td><td>Storlek</td></tr>
+                <tr><td>Rörelse: Huge</td><td class="num">+9</td><td>Storlek</td></tr>
+                <tr><td>Rörelse: Gargantuan</td><td class="num">+12</td><td>Storlek</td></tr>
+                <tr><td>Vapenattack</td><td class="num">+Speed</td><td>Vapen (se Flik 5)</td></tr>
+                <tr><td>Besvärjelse (Spell)</td><td class="num">+Cast</td><td>Casting Time</td></tr>
+                <tr><td>Breath weapon / Rod</td><td class="num">+1</td><td>Förmåga / Föremål</td></tr>
+                <tr><td>Staff</td><td class="num">+2</td><td>Föremål</td></tr>
+                <tr><td>Ring, wand, misc. magic / Innate</td><td class="num">+3</td><td>Föremål / Förmåga</td></tr>
+                <tr><td>Dricka Potion</td><td class="num">+4</td><td>Föremål</td></tr>
+                <tr><td>Hasted / Set to receive charge</td><td class="num tag-good">-2</td><td>Situation (snabbare)</td></tr>
+                <tr><td>På högre mark (Higher ground)</td><td class="num tag-good">-1</td><td>Situation (snabbare)</td></tr>
+                <tr><td>Fokuserad / Slowed / Hal mark / Vadning</td><td class="num tag-warn">+2</td><td>Situation (långsammare)</td></tr>
+                <tr><td>Hindrad (trasslad, klättrar)</td><td class="num tag-warn">+3</td><td>Situation</td></tr>
+                <tr><td>Vadning i djupt vatten</td><td class="num tag-warn">+4</td><td>Situation</td></tr>
+                <tr><td>Främmande miljö / Berusad</td><td class="num tag-deadly">+6</td><td>Situation</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <div class="masonry-2">
+        <article class="panel">
+          <h2 class="panel-title"><span>Taktiska strids- &amp; AC-modifikationer</span><span class="tag tag-sky">Attack &amp; Försvar</span></h2>
+          <div class="table-scroll">
+            <table class="searchable-table" data-tab="combat">
+              <thead><tr><th>Situation</th><th class="num">Attack / AC</th><th>Regeldetalj</th></tr></thead>
+              <tbody>
+                <tr><td>Attacker på högre mark</td><td class="num tag-good">+1 Attack</td><td>Samt -1 initiativ</td></tr>
+                <tr><td>Anfall bakifrån (Back attack)</td><td class="num tag-good">+2 Attack</td><td>Målet förlorar Dex- och sköldbonus</td></tr>
+                <tr><td>Flankattack (Flank)</td><td class="num tag-good">+1 Attack</td><td>Ingen sköldbonus mot flankaren</td></tr>
+                <tr><td>Charge (Stormanfall)</td><td class="num tag-good">+2 Attack</td><td class="tag-warn">-1 AC denna runda, -2 initiativ</td></tr>
+                <tr><td>Mål ur balans (Off balance)</td><td class="num tag-good">+2 Attack</td><td>T.ex. halvt fall</td></tr>
+                <tr><td>Mål sittande / knästående</td><td class="num">+2 Närstrid / -2 Avstånd</td><td>Lättare i närstrid, mindre yta på håll</td></tr>
+                <tr><td>Mål bedövat / liggande (Stunned / Prone)</td><td class="num">+4 Närstrid / -4 Avstånd</td><td>Ingen Dex-bonus till AC</td></tr>
+                <tr><td>Mål sovande / paralyserat / hållet</td><td class="num tag-deadly">Auto träff</td><td>Omedelbar död (Coup de grace) om ej avbruten</td></tr>
+                <tr><td>Skjuta in i närstrid</td><td class="num tag-warn">Slumpa mål</td><td>Riskerar träffa allierad efter storlek/position</td></tr>
+                <tr><td>Svagt ljus (Low light)</td><td class="num">-1 Attack</td><td></td></tr>
+                <tr><td>Stjärnljus / tät dimma</td><td class="num">-3 Attack / -2 AC</td><td>Försvarare får AC-straff om de ej ser</td></tr>
+                <tr><td>Månens ljus / måttlig dimma</td><td class="num">-1 AC</td><td>Måttlig sikt</td></tr>
+                <tr><td>Totalt mörker / Osynlig</td><td class="num tag-deadly">-4 Attack / -4 AC</td><td>Ingen Dex-bonus om blind</td></tr>
+                <tr><td>Avstånd: Medel / Lång räckvidd</td><td class="num">-2 / -5 Attack</td><td>Kort räckvidd = 0 mod</td></tr>
+                <tr><td>Var överraskad (Surprised)</td><td class="num tag-warn">-1 AC (minst)</td><td>Förlorar även Dex- och sköldbonus</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Skydd och Döljande (Cover &amp; Concealment)</h3>
+          <div class="table-scroll">
+            <table class="searchable-table" data-tab="combat">
+              <thead><tr><th>Skymd %</th><th class="num">Cover (Fysiskt skydd)</th><th class="num">Concealment (Döljande)</th></tr></thead>
+              <tbody>
+                <tr><td>25% skymd</td><td class="num">-2 Attack (+2 AC)</td><td class="num">-1 Attack</td></tr>
+                <tr><td>50% skymd</td><td class="num">-4 Attack (+4 AC)</td><td class="num">-2 Attack</td></tr>
+                <tr><td>75% skymd</td><td class="num">-7 Attack (+7 AC)</td><td class="num">-3 Attack</td></tr>
+                <tr><td>90% skymd</td><td class="num">-10 Attack (+10 AC)</td><td class="num">-4 Attack</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2 class="panel-title"><span>Vapentyp mot Rustning &amp; Specialmanövrar</span><span class="tag tag-gold">Mod till träff</span></h2>
+          <div class="table-scroll">
+            <table class="searchable-table" data-tab="combat">
+              <thead><tr><th>Rustningstyp</th><th class="num">Slash (S)</th><th class="num">Pierce (P)</th><th class="num">Bludg. (B)</th></tr></thead>
+              <tbody>
+                <tr><td>Leather armor</td><td class="num">0</td><td class="num tag-warn">-2</td><td class="num">0</td></tr>
+                <tr><td>Studded leather</td><td class="num tag-good">+2</td><td class="num">+1</td><td class="num">0</td></tr>
+                <tr><td>Ring mail</td><td class="num">+1</td><td class="num">+1</td><td class="num">0</td></tr>
+                <tr><td>Brigandine</td><td class="num">+1</td><td class="num">+1</td><td class="num">0</td></tr>
+                <tr><td>Scale mail</td><td class="num">0</td><td class="num">+1</td><td class="num">0</td></tr>
+                <tr><td>Chain mail</td><td class="num tag-good">+2</td><td class="num">0</td><td class="num tag-warn">-2</td></tr>
+                <tr><td>Splint mail</td><td class="num">0</td><td class="num">+1</td><td class="num tag-good">+2</td></tr>
+                <tr><td>Banded mail</td><td class="num tag-good">+2</td><td class="num">0</td><td class="num">+1</td></tr>
+                <tr><td>Plate mail</td><td class="num tag-good">+3</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr><td>Field plate</td><td class="num tag-good">+3</td><td class="num">+1</td><td class="num">0</td></tr>
+                <tr><td>Full plate</td><td class="num tag-good">+4</td><td class="num tag-good">+3</td><td class="num">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Obeväpnad strid &amp; Specialmanövrar</h3>
+          <div class="table-scroll">
+            <table class="searchable-table" data-tab="combat">
+              <thead><tr><th>Manöver</th><th>Mekanik &amp; Krav</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Parry</strong></td><td>AC-bonus = &frac12; level (+1 extra för Warriors). Endast 5-ft steg.</td></tr>
+                <tr><td><strong>Guard / Hold Ground</strong></td><td>Halv förflyttning före; slår först när fiende kliver in (1 attack, 2 vid dual wield).</td></tr>
+                <tr><td><strong>Shove (Knuff)</strong></td><td>Attack vs Touch AC. Vinn Str vs Str/Dex &rarr; knuffas 5 ft bakåt. Obeväpnad ger fienden AoO (+4 hit/+4 dmg).</td></tr>
+                <tr><td><strong>Overbear / Knockdown</strong></td><td>Försvarare får AoO. Touch AC (+1/extra anfallare). Opposed Str (&plusmn;4/storleksskillnad, +1/extra, -4 om &gt;2 ben).</td></tr>
+                <tr><td><strong>Sap / Knockout &amp; Non-lethal</strong></td><td>Icke-dödlig skada (75% temporär som läker 1 HP/runda eller turn, 25% riktig). Sap mot bakhuvud: Save vs Paralysis vid träff.</td></tr>
+                <tr><td><strong>Cover with Bow / Blade</strong></td><td>Ready attack (+2 hit, crit 16+) mot stillastående/överraskat mål. Närstrid vinner initiativ, båge +0.</td></tr>
+                <tr><td><strong>THAC0 bas (Lvl 1–20)</strong></td><td>Warrior: 20&rarr;1 (-1/lvl) · Priest: 20&rarr;8 (-2/3 lvl) · Rogue: 20&rarr;11 (-1/2 lvl) · Wizard: 20&rarr;14 (-1/3 lvl).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: FÖRFLYTTNING & ÖVERRASKNING -->
+    <section id="tab-movement" class="tab-panel" role="tabpanel">
+      <div class="masonry-2">
+        <article class="panel">
+          <h2 class="panel-title"><span>Basförflyttning &amp; Uthållighet</span><span class="tag tag-sky">Base Movement Rate</span></h2>
+          <div class="table-scroll">
+            <table class="searchable-table" data-tab="movement">
+              <thead><tr><th>Tempo</th><th>Per Runda (1 min)</th><th>Per Turn (10 min)</th><th>AC &amp; Regler</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Combat Movement</strong></td><td class="num">10 &times; MV ft</td><td class="num">100 &times; MV ft</td><td>Full stridsberedskap, inga straff.</td></tr>
+                <tr><td><strong>Walk (Gång)</strong></td><td class="num">10 &times; MV yd</td><td class="num">100 &times; MV yd</td><td>-1 AC, ingen Dex-bonus, -1 på surprise (+1 till fiende), ser ej fällor.</td></tr>
+                <tr><td><strong>Jog (Lätt jogg)</strong></td><td class="num">20 &times; MV yd</td><td class="num">200 &times; MV yd</td><td>Som Walk. Kan jogga i CON rundor, därefter CON-check varje runda.</td></tr>
+                <tr><td><strong>Run (Springa)</strong></td><td class="num">30 &times; MV yd</td><td class="num">300 &times; MV yd</td><td>Str-check för att springa (misslyckad = Jog). CON-check varje runda med kumulativt -1.</td></tr>
+                <tr><td><strong>Sprint (Spurt)</strong></td><td class="num">40 &times; MV yd</td><td class="num">400 &times; MV yd</td><td>Str-check med -4 (misslyckad = Run). CON-check varje runda med kumulativt -2.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Reträtt (Withdrawal) vs Flykt (Fleeing)</h3>
+          <div class="table-scroll">
+            <table class="searchable-table" data-tab="movement">
+              <thead><tr><th>Typ</th><th>Förflyttning</th><th>Konsekvens</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Withdrawal (Reträtt)</strong></td><td>Upp till &frac12; basförflyttning baklänges/bort</td><td><span class="tag tag-good">Ingen AoO</span> så länge man rör sig bort från fiender och håller uppsikt.</td></tr>
+                <tr><td><strong>Fleeing (Flykt i panik)</strong></td><td>Full förflyttning eller springa</td><td><span class="tag tag-deadly">Fritt anfall bakifrån</span> för varje engagerad fiende (+2 attack, ingen sköld/Dex).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2 class="panel-title"><span>Surprise (Överraskning 1d10)</span><span class="tag tag-gold">Standard: 1–3 på 1d10</span></h2>
+          <p class="kpi-sub" style="margin: 0;">Den överraskade sidan förlorar segment/1 runda av handling, tappar Dexterity- och sköldbonus till AC samt får minst -1 AC.</p>
+          <div class="table-scroll">
+            <table class="searchable-table" data-tab="movement">
+              <thead><tr><th>Faktor / Situation</th><th class="num">Mod (1d10)</th><th>Tillämpning</th></tr></thead>
+              <tbody>
+                <tr><td>Extremt stilla miljö</td><td class="num tag-good">+2</td><td>Svårare att bli överraskad</td></tr>
+                <tr><td>Regn / Dåligt ljus</td><td class="num tag-warn">-1</td><td>Sänkt varseblivning</td></tr>
+                <tr><td>Tät dimma (Heavy fog)</td><td class="num tag-warn">-2</td><td>Sänkt sikt</td></tr>
+                <tr><td>Mörker (Darkness)</td><td class="num tag-deadly">-4</td><td>Kraftigt ökad risk för bakhåll</td></tr>
+                <tr><td>Grupp är misstänksam / väntar anfall</td><td class="num tag-good">+2</td><td>Beredskap</td></tr>
+                <tr><td>Grupp flyr eller har panik</td><td class="num tag-warn">-2</td><td>Sämre uppmärksamhet</td></tr>
+                <tr><td>Motpart har tydlig lukt</td><td class="num tag-good">+2</td><td>Lättare att upptäcka</td></tr>
+                <tr><td>Motpart: varje 10 medlemmar</td><td class="num tag-good">+1</td><td>Stora grupper låter mer</td></tr>
+                <tr><td>Motpart kamouflerad / tystad / osynlig</td><td class="num tag-deadly">-1 till -3 / -2 / -2</td><td>Överraskningsfördel för smygare</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Klättring (Climb Walls): Tjuv vs Icke-tjuv</h3>
+          <div class="table-scroll">
+            <table class="searchable-table" data-tab="movement">
+              <thead><tr><th>Yta / Karaktär</th><th>Baschans / Hastighet</th><th>Rustningsstraff &amp; Noter</th></tr></thead>
+              <tbody>
+                <tr><td>Tjuv (Climb Walls %)</td><td>Bas 60% + Dex-justering (+nivåpoäng)</td><td>Läder: 0% · Studded/Ring: -15% · Skal/Brynja: -25% · Plåt ej tillåtet.</td></tr>
+                <tr><td>Icke-tjuv (vanlig vägg/rep)</td><td>Rep/stege: 85–95% · Skrovlig klippa: 65% · Slät: 40%</td><td>Styrke-/Dex-check. Tung rustning ger -20% till -60% (plåt oftast omöjligt).</td></tr>
+                <tr><td>Klätterhastighet</td><td>&frac14; till &frac12; MV (ofta 15–30 ft/runda)</td><td>En runda per misslyckat fallslag: fallskada 1d6 per 10 ft.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: TURNING UNDEAD & SKRÄCK -->
+    <section id="tab-turning" class="tab-panel" role="tabpanel">
+      <div class="asym-grid">
+        <article class="panel full-span">
+          <h2 class="panel-title">
+            <span>Turning Undead — Prästens Level (1d20 &ge; Värde)</span>
+            <span class="tag tag-gold">Klicka i tabellen för kontrollslag</span>
+          </h2>
+          <div class="observation-well" style="margin-bottom: var(--space-xs);">
+            <div class="kpi-row">
+              <span id="turn-selection-info" class="coord-label">Välj en cell i matrisen nedan eller slå direkt</span>
+              <div class="chip-wrap">
+                <button type="button" class="btn-primary mini-btn" onclick="rollTurning()">Slå Turning (1d20 + 2d6 antal)</button>
+                <span id="turn-roll-out" class="kpi-sub">T = Turn · D = Destroy · D* = Auto-förintelse</span>
+              </div>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="searchable-table" id="turning-table" data-tab="turning">
+              <thead>
+                <tr>
+                  <th>Odöd typ / Hit Dice</th>
+                  <th class="center">1</th><th class="center">2</th><th class="center">3</th>
+                  <th class="center">4</th><th class="center">5</th><th class="center">6</th>
+                  <th class="center">7</th><th class="center">8</th><th class="center">9</th>
+                  <th class="center">10–11</th><th class="center">12–13</th><th class="center">14+</th>
+                </tr>
+              </thead>
+              <tbody id="turning-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2 class="panel-title"><span>Tolkning av resultat (T, D, D*)</span><span class="tag tag-sky">2d6 odöda påverkas</span></h2>
+          <ul class="rule-list">
+            <li><strong>Siffra (4–20):</strong> Prästen måste slå lika med eller högre på <strong>1d20</strong>. Påverkar <strong>2d6</strong> odöda (svagaste typerna först).</li>
+            <li><strong>T (Turn):</strong> Automatisk vändning utan slag! Upp till <strong>2d6</strong> odöda flyr i panik i <strong>3d4 rundor</strong> (kan ej närma sig prästen).</li>
+            <li><strong>D (Destroy):</strong> Automatisk förintelse! <strong>2d6</strong> odöda faller omedelbart sönder till stoft/aska utan save.</li>
+            <li><strong>D* (Förstärkt förintelse):</strong> Som D, men påverkar <strong>2d6 + 1d4</strong> extra odöda (eller minst 7–12 st direkt beroende på SL-tillämpning).</li>
+            <li><strong>— (Streck):</strong> Omöjligt att vända på denna prästnivå. Paladiner vänder som präst minus 2 nivåer (startar på level 3 som level 1).</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h2 class="panel-title"><span>Onda präster &amp; Kontroll av odöda</span><span class="tag tag-deadly">Command Undead</span></h2>
+          <ul class="rule-list">
+            <li><strong>Kontrollera i stället för att vända:</strong> Onda (Evil) präster kan försöka befalla odöda med exakt samma tabell.</li>
+            <li><strong>Vid lyckat slag / T:</strong> Upp till <strong>2d6</strong> odöda lyder prästens enkla order i <strong>3d4 rundor</strong> (eller tills de skadas av prästen).</li>
+            <li><strong>Vid D / D*:</strong> De odöda blir permanent eller under mycket lång tid underkastade prästens vilja (tills destruerade eller övertagna av starkare präst/nekromantiker).</li>
+            <li><strong>Krig mellan präster:</strong> En god präst kan försöka bryta en ond prästs kontroll med ett nytt Turning-slag; vid D befrias/förintas de direkt.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 4: GIFTER, SKADOR & RÄDDNINGSSLAG -->
+    <section id="tab-saves" class="tab-panel" role="tabpanel">
+      <div class="asym-grid">
+        <article class="panel">
+          <h2 class="panel-title"><span>Komplett Giftmatris (Klass A–P)</span><span class="tag tag-deadly">Save vs Poison</span></h2>
+          <div class="table-scroll" style="max-height: 460px;">
+            <table class="searchable-table" data-tab="saves">
+              <thead><tr><th>Klass</th><th>Metod</th><th>Onset (Anslagstid)</th><th>Effekt (Misslyckat / Lyckat Save)</th></tr></thead>
+              <tbody id="poison-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2 class="panel-title"><span>Prioritetsordning &amp; Dödsgränser</span><span class="tag tag-sky">HP &amp; Läkning</span></h2>
+          <h3 class="subhead">Prioritet vid Saving Throws (1 &rarr; 5)</h3>
+          <ol class="rule-list" style="padding-left: var(--space-lg);">
+            <li><strong>Paralyzation, Poison, or Death Magic (PPD)</strong> — Högst prioritet</li>
+            <li><strong>Rod, Staff, or Wand (RSW)</strong></li>
+            <li><strong>Petrification or Polymorph (PP)</strong></li>
+            <li><strong>Breath Weapon (BW)</strong></li>
+            <li><strong>Spell (Besvärjelse)</strong> — Lägst prioritet (används om inget ovan gäller)</li>
+          </ol>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">0 HP vs Hovering on Death's Door (Valfri AD&amp;D-regel)</h3>
+          <ul class="rule-list">
+            <li><strong>Standardregel:</strong> Omedelbar död vid <strong>0 HP</strong>.</li>
+            <li><strong>Death's Door (-1 till -9 HP):</strong> Karaktären är medvetslös och blöder <strong>1 HP / runda</strong>. Död inträffar vid <strong>-10 HP</strong>.</li>
+            <li><strong>Stabilisering:</strong> Medvetslös kan stabiliseras med magi (Cure Light Wounds) eller framgångsrik <em>Healing</em>-färdighet (stoppar blödning, återgår till 0–1 HP efter vila).</li>
+            <li><strong>Naturlig läkning:</strong> 1 HP per dag vid normal vila; +CON-bonus (eller 3 HP/dag) vid full sängvila under en vecka. <em>Healing NWP</em>: Första hjälpen (+1d3 HP inom 1 runda efter skada) och långtidsvård (+1 extra HP/dag, +2–3 med sängvila).</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="masonry-2">
+        <article class="panel">
+          <h2 class="panel-title"><span>Karaktärers Saving Throws</span><span class="tag tag-gold">Klass &amp; Nivå</span></h2>
+          <div class="table-scroll" style="max-height: 400px;">
+            <table class="searchable-table" data-tab="saves">
+              <thead><tr><th>Klass</th><th>Nivå</th><th class="center">PPD</th><th class="center">RSW</th><th class="center">PP</th><th class="center">BW</th><th class="center">Spell</th></tr></thead>
+              <tbody id="char-saves-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2 class="panel-title"><span>Föremåls Saving Throws &amp; Hit Points</span><span class="tag tag-sky">1d20 &ge; Värde</span></h2>
+          <div class="table-scroll" style="max-height: 250px;">
+            <table class="searchable-table" data-tab="saves">
+              <thead>
+                <tr>
+                  <th>Material</th><th class="center">Acid</th><th class="center">Cr.Blow</th><th class="center">Disint</th>
+                  <th class="center">Fall</th><th class="center">M.Fire</th><th class="center">N.Fire</th>
+                  <th class="center">Cold</th><th class="center">Bolt</th><th class="center">Elect</th>
+                </tr>
+              </thead>
+              <tbody id="item-saves-tbody"></tbody>
+            </table>
+          </div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Föremåls Hit Points (Item HP)</h3>
+          <div class="table-scroll" style="max-height: 180px;">
+            <table class="searchable-table" data-tab="saves">
+              <thead><tr><th>Föremål</th><th class="center">HP</th><th>Skadetyp (B/S/P)</th></tr></thead>
+              <tbody>
+                <tr><td>Ceramic Vessel</td><td class="center">1–9</td><td>B / S</td></tr>
+                <tr><td>Chain (Kedja)</td><td class="center">4–32</td><td>S</td></tr>
+                <tr><td>Glass Bottle / Pane</td><td class="center">1–2 / 1</td><td>B / All</td></tr>
+                <tr><td>Leather, Common / Thick</td><td class="center">2–8 / 3–12</td><td>S / P</td></tr>
+                <tr><td>Rope (Rep)</td><td class="center">2–4</td><td>S</td></tr>
+                <tr><td>Wood Chair / Pole</td><td class="center">2–9 / 2–12</td><td>B / S</td></tr>
+                <tr><td>Wooden Door, Med / Thick</td><td class="center">10–30 / 30–50</td><td>B / S</td></tr>
+                <tr><td>Wooden Table</td><td class="center">10–20</td><td>B / S</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 5: EKONOMI, VAROR & PRISLISTOR -->
+    <section id="tab-economy" class="tab-panel" role="tabpanel">
+      <div class="panel">
+        <div class="kpi-row">
+          <div>
+            <h2 class="panel-title"><span>Torraks &amp; Abarins Ekonomikatalog</span></h2>
+            <div class="kpi-sub">Alla priser i koppar (cp) samt automatisk omräkning till guld (gp, 1 gp = 100 cp). Klicka <strong>+ Kvitto</strong> för att summera utrustning eller löner.</div>
+          </div>
+          <span id="econ-count" class="tag tag-gold">0 poster</span>
+        </div>
+        <div class="econ-filter-bar" id="econ-filters">
+          <button type="button" class="filter-pill is-active" data-cat="all" onclick="setEconFilter('all')">Alla</button>
+          <button type="button" class="filter-pill" data-cat="weapons" onclick="setEconFilter('weapons')">Vapen</button>
+          <button type="button" class="filter-pill" data-cat="armor" onclick="setEconFilter('armor')">Rustning</button>
+          <button type="button" class="filter-pill" data-cat="gear" onclick="setEconFilter('gear')">Äventyrsutrustning</button>
+          <button type="button" class="filter-pill" data-cat="food" onclick="setEconFilter('food')">Mat &amp; Logi</button>
+          <button type="button" class="filter-pill" data-cat="services" onclick="setEconFilter('services')">Tjänster</button>
+          <button type="button" class="filter-pill" data-cat="clothing" onclick="setEconFilter('clothing')">Kläder</button>
+          <button type="button" class="filter-pill" data-cat="animals" onclick="setEconFilter('animals')">Djur &amp; Transport</button>
+          <button type="button" class="filter-pill" data-cat="jobs" onclick="setEconFilter('jobs')">Yrken &amp; Löner</button>
+          <button type="button" class="filter-pill" data-cat="alchemy" onclick="setEconFilter('alchemy')">Alkemi &amp; Svart marknad</button>
+          <button type="button" class="filter-pill" data-cat="magic" onclick="setEconFilter('magic')">Magiska verktyg</button>
+        </div>
+      </div>
+
+      <div class="econ-layout">
+        <div class="panel" style="padding: var(--space-sm);">
+          <div class="table-scroll" style="max-height: 620px;">
+            <table class="searchable-table" id="econ-table" data-tab="economy">
+              <thead>
+                <tr>
+                  <th>Kategori</th>
+                  <th>Vara / Tjänst / Yrke</th>
+                  <th class="num">Pris (cp)</th>
+                  <th class="num">Pris (gp)</th>
+                  <th class="num">Vikt (lb)</th>
+                  <th>Stats / Noter</th>
+                  <th class="center">Kvitto</th>
+                </tr>
+              </thead>
+              <tbody id="econ-tbody"></tbody>
+            </table>
+          </div>
+          <div id="econ-empty" class="empty-msg" style="display: none;">Inga varor matchade ditt filter eller sökord. Prova att rensa filtret.</div>
+        </div>
+
+        <aside class="panel" aria-label="Handelskvitto och budgetsummerare">
+          <h2 class="panel-title"><span>Handelskvitto</span><span class="tag tag-sky" id="cart-count">0 st</span></h2>
+          <div id="cart-list" style="max-height: 300px; overflow-y: auto;">
+            <div class="kpi-sub">Inga varor tillagda än. Klicka <strong>+</strong> på valfri rad i katalogen.</div>
+          </div>
+          <div class="observation-well">
+            <div class="kpi-row">
+              <span class="coord-label">Totalpris</span>
+              <span id="cart-total-gp" class="kpi-big" style="font-size: 1.5rem;">0.00 gp</span>
+            </div>
+            <div class="kpi-row">
+              <span class="kpi-sub" id="cart-total-cp">0 cp (0 sp)</span>
+              <span class="kpi-sub" id="cart-total-weight">Vikt: 0.0 lb</span>
+            </div>
+            <div class="kpi-row" style="margin-top: var(--space-xs); padding-top: var(--space-xs); border-top: var(--hairline);">
+              <button type="button" class="mini-btn btn-ghost" onclick="exportCartCsv()">Exportera CSV</button>
+              <button type="button" class="mini-btn btn-ghost" onclick="clearCart()">Töm kvitto</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 6: MILJÖ, SIKT & VILDMARK -->
+    <section id="tab-environment" class="tab-panel" role="tabpanel">
+      <div class="masonry-2">
+        <article class="panel">
+          <h2 class="panel-title"><span>Ljuskällor &amp; Siktavstånd</span><span class="tag tag-gold">Yards / Feet</span></h2>
+          <div class="table-scroll">
+            <table class="searchable-table" data-tab="environment">
+              <thead><tr><th>Ljuskälla</th><th class="num">Ljusradie</th><th class="num">Brinntid</th><th>Pris / Noter</th></tr></thead>
+              <tbody>
+                <tr><td>Ljus (Candle)</td><td class="num">5 ft</td><td class="num">40 tim</td><td>10 cp · Svagt sken</td></tr>
+                <tr><td>Fackla (Torch)</td><td class="num">15 ft</td><td class="num">30 min</td><td>20 cp · Kan fyllas med olja (2 ggr/flaska)</td></tr>
+                <tr><td>Oljelampa (Oil Lamp)</td><td class="num">15 ft</td><td class="num">3 tim / flaska</td><td>50 cp · Öppen låga, känslig för vind</td></tr>
+                <tr><td>Lykta, Hooded (Skärmad)</td><td class="num">30 ft</td><td class="num">3 tim / flaska</td><td>700 cp · 1 pint olja = 4 flaskor (20 cp)</td></tr>
+                <tr><td>Lykta, Bullseye (Riktad)</td><td class="num">60 ft kägla</td><td class="num">3 tim / flaska</td><td>1 200 cp · Smal stråle 20 ft bred vid 60 ft</td></tr>
+                <tr><td>Ljussten (Continual Light)</td><td class="num">60 ft</td><td class="num">Permanent</td><td>Magisk · Fullt dagsljus i radie</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Siktavstånd efter Väder &amp; Ljus</h3>
+          <div class="table-scroll">
+            <table class="searchable-table" data-tab="environment">
+              <thead><tr><th>Väder / Ljus</th><th class="num">Max sikt (Yards)</th><th>Spelmekanisk effekt</th></tr></thead>
+              <tbody>
+                <tr><td>Klart dagsljus</td><td class="num">1 500+ yd</td><td>Horisont / terränggräns</td></tr>
+                <tr><td>Skymning / Gryning</td><td class="num">200–400 yd</td><td>-1 på avståndsattacker bortom kort håll</td></tr>
+                <tr><td>Månsken / Måttlig dimma</td><td class="num">50–100 yd</td><td>-1 AC-straff / begränsad detaljsikt</td></tr>
+                <tr><td>Stjärnljus / Tät dimma</td><td class="num">15–30 yd</td><td>-3 Attack, -2 AC</td></tr>
+                <tr><td>Kraftig snöstorm / Hällregn</td><td class="num">10–30 yd</td><td>Halv förflyttning, -4 avstånd, -2 surprise</td></tr>
+                <tr><td>Totalt mörker (under jord/natt)</td><td class="num">0 yd (Ljuskälla)</td><td>-4 Attack, -4 AC, ingen Dex-bonus</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2 class="panel-title"><span>Spårning (Tracking) &amp; Gå Vilse</span><span class="tag tag-sky">Wilderness NWP</span></h2>
+          <div class="table-scroll">
+            <table class="searchable-table" data-tab="environment">
+              <thead><tr><th>Spårningsfaktor (Tracking Mod)</th><th class="num">Mod</th><th>Beskrivning</th></tr></thead>
+              <tbody>
+                <tr><td>Mjuk mark / Lera / Snö</td><td class="num tag-good">+4 till +6</td><td>Tydliga avtryck</td></tr>
+                <tr><td>Skogsmark / Gräs</td><td class="num">0 till +2</td><td>Standardvildmark runt Torrak</td></tr>
+                <tr><td>Hård sten / Väg</td><td class="num tag-warn">-4 till -6</td><td>Endast skrapmärken &amp; grus</td></tr>
+                <tr><td>Per 24 timmars ålder på spår</td><td class="num tag-warn">-1 / dygn</td><td>Upp till regn/snöfall</td></tr>
+                <tr><td>Regn / Snöfall (pågående el. nyligt)</td><td class="num tag-deadly">-4 till -8</td><td>Suddar ut spår snabbt</td></tr>
+                <tr><td>Grupp om 2–4 / 5–10 / 11+ individer</td><td class="num tag-good">+1 / +2 / +4</td><td>Fler fötter lämnar mer spår</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Chans att gå vilse i vildmarken (Per dag)</h3>
+          <div class="table-scroll">
+            <table class="searchable-table" data-tab="environment">
+              <thead><tr><th>Terräng</th><th class="num">Basrisk (1d10)</th><th>Orientering / Navigation</th></tr></thead>
+              <tbody>
+                <tr><td>Slätt / Öppen väg</td><td class="num">1 på 1d10</td><td>-2 om Direction Sense / Navigation används</td></tr>
+                <tr><td>Kullar / Lätt skog</td><td class="num">1–2 på 1d10</td><td>+1 utan kompass eller landmärken</td></tr>
+                <tr><td>Tät skog / Träsk / Dimma</td><td class="num">1–4 på 1d10</td><td>Cresthung-skogen: hög risk utan guide (100 cp/dag)</td></tr>
+                <tr><td>Berg (Jorvalen) / Underjord</td><td class="num">1–5 på 1d10</td><td>Kräver sikt eller spårmarkeringar</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <div class="asym-grid">
+        <article class="panel">
+          <h2 class="panel-title"><span>Mötesreaktioner (Encounter Reactions 2d10)</span><span class="tag tag-gold">Socialt möte</span></h2>
+          <div class="observation-well" style="margin-bottom: var(--space-xs);">
+            <div class="kpi-row">
+              <div class="chip-wrap">
+                <label class="field-label" for="react-stance">PC-attityd:</label>
+                <select id="react-stance" style="width: auto; min-height: 2.35rem; padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);">
+                  <option value="0">Friendly (Vänlig)</option>
+                  <option value="1" selected>Indifferent (Likgiltig)</option>
+                  <option value="2">Threatening (Hotfull)</option>
+                  <option value="3">Hostile (Fientlig)</option>
+                </select>
+                <label class="field-label" for="react-cha">CHA-mod:</label>
+                <input type="number" id="react-cha" value="0" min="-6" max="6" style="width: 4.5rem; min-height: 2.35rem;">
+              </div>
+              <button type="button" class="btn-primary mini-btn" onclick="rollReaction()">Slå 2d10 Reaktion</button>
+            </div>
+            <div id="react-roll-out" class="kpi-sub">Justera attityd och Charisma Reaction Adj, slå sedan 2d10.</div>
+          </div>
+          <div class="table-scroll" style="max-height: 360px;">
+            <table class="searchable-table" data-tab="environment">
+              <thead>
+                <tr><th class="center">2d10</th><th>Friendly</th><th>Indifferent</th><th>Threatening</th><th>Hostile</th><th class="num">%</th></tr>
+              </thead>
+              <tbody id="reaction-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2 class="panel-title"><span>Mötesavstånd (Encounter Distance)</span><span class="tag tag-sky">Fot (Feet)</span></h2>
+          <div class="table-scroll">
+            <table class="searchable-table" data-tab="environment">
+              <thead><tr><th>Situation / Terräng</th><th class="num">Avstånd (feet)</th></tr></thead>
+              <tbody>
+                <tr><td>Båda grupperna överraskade</td><td class="num">3d6 ft</td></tr>
+                <tr><td>En grupp överraskad</td><td class="num">4d6 ft</td></tr>
+                <tr><td>Ingen överraskning: Rök / Tät dimma</td><td class="num">6d6 ft</td></tr>
+                <tr><td>Ingen överraskning: Djungel / Tät skog</td><td class="num">1d10 &times; 10 ft</td></tr>
+                <tr><td>Ingen överraskning: Lätt skog</td><td class="num">2d6 &times; 10 ft</td></tr>
+                <tr><td>Ingen överraskning: Buskmark / Snår</td><td class="num">2d12 &times; 10 ft</td></tr>
+                <tr><td>Ingen överraskning: Gräsmark / Öppet</td><td class="num">5d10 &times; 10 ft</td></tr>
+                <tr><td>Natt eller Dungeon</td><td class="num">Siktgräns (ljuskälla)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ========= DATA TABLES (backtick literals for defensive JS) =========
+    const TURNING_DATA = [
+      [`Skeleton eller 1 HD`, `10`, `7`, `4`, `T`, `T`, `D`, `D`, `D*`, `D*`, `D*`, `D*`, `D*`],
+      [`Zombie`, `13`, `10`, `7`, `4`, `T`, `T`, `D`, `D`, `D*`, `D*`, `D*`, `D*`],
+      [`Ghoul eller 2 HD`, `16`, `13`, `10`, `7`, `4`, `T`, `T`, `D`, `D`, `D*`, `D*`, `D*`],
+      [`Shadow eller 3–4 HD`, `19`, `16`, `13`, `10`, `7`, `4`, `T`, `T`, `D`, `D`, `D*`, `D*`],
+      [`Wight eller 5 HD`, `20`, `19`, `16`, `13`, `10`, `7`, `4`, `T`, `T`, `D`, `D`, `D*`],
+      [`Ghast`, `-`, `20`, `19`, `16`, `13`, `10`, `7`, `4`, `T`, `T`, `D`, `D`],
+      [`Wraith eller 6 HD`, `-`, `-`, `20`, `19`, `16`, `13`, `10`, `7`, `4`, `T`, `T`, `D`],
+      [`Mummy eller 7 HD`, `-`, `-`, `-`, `20`, `19`, `16`, `13`, `10`, `7`, `4`, `T`, `T`],
+      [`Spectre eller 8 HD`, `-`, `-`, `-`, `-`, `20`, `19`, `16`, `13`, `10`, `7`, `4`, `T`],
+      [`Vampire eller 9 HD`, `-`, `-`, `-`, `-`, `-`, `20`, `19`, `16`, `13`, `10`, `7`, `4`],
+      [`Ghost eller 10 HD`, `-`, `-`, `-`, `-`, `-`, `-`, `20`, `19`, `16`, `13`, `10`, `7`],
+      [`Lich eller 11+ HD`, `-`, `-`, `-`, `-`, `-`, `-`, `-`, `20`, `19`, `16`, `13`, `10`],
+      [`Special`, `-`, `-`, `-`, `-`, `-`, `-`, `-`, `-`, `20`, `19`, `16`, `13`]
+    ];
+    const TURN_LEVELS = [`1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10–11`, `12–13`, `14+`];
+
+    const POISON_DATA = [
+      [`A`, `Injected`, `10–30 min`, `15 / 0`, `warn`],
+      [`B`, `Injected`, `2–12 min`, `20 / 1d3`, `warn`],
+      [`C`, `Injected`, `2–5 min`, `25 / 2d4`, `warn`],
+      [`D`, `Injected`, `1–2 min`, `30 / 2d6`, `deadly`],
+      [`E`, `Injected`, `Immediate`, `Death / 20`, `deadly`],
+      [`F`, `Injected`, `Immediate`, `Death / 0`, `deadly`],
+      [`G`, `Ingested`, `2–12 tim`, `20 / 10`, `warn`],
+      [`H`, `Ingested`, `1–4 tim`, `20 / 10`, `warn`],
+      [`I`, `Ingested`, `1–2 min`, `30 / 15`, `deadly`],
+      [`J`, `Ingested`, `1–4 min`, `Death / 20`, `deadly`],
+      [`K`, `Contact`, `2–8 min`, `5 / 0`, `good`],
+      [`L`, `Contact`, `2–8 min`, `10 / 0`, `warn`],
+      [`M`, `Contact`, `1–4 min`, `20 / 5`, `warn`],
+      [`N`, `Contact`, `1 min`, `Death / 25`, `deadly`],
+      [`O`, `Injected`, `2–24 min`, `Paralytic (förlamning)`, `deadly`],
+      [`P`, `Injected`, `1–3 tim`, `Debilitative (försvagning)`, `warn`]
+    ];
+
+    const CHAR_SAVES = [
+      [`Priest`, `1–3`, 10, 14, 13, 16, 15],
+      [`Priest`, `4–6`, 9, 13, 12, 15, 14],
+      [`Priest`, `7–9`, 7, 11, 10, 13, 12],
+      [`Priest`, `10–12`, 6, 10, 9, 12, 11],
+      [`Priest`, `13–15`, 5, 9, 8, 11, 10],
+      [`Priest`, `16–18`, 4, 8, 7, 10, 9],
+      [`Priest`, `19+`, 2, 6, 5, 8, 7],
+      [`Rogue`, `1–4`, 13, 14, 12, 16, 15],
+      [`Rogue`, `5–8`, 12, 12, 11, 15, 13],
+      [`Rogue`, `9–12`, 11, 10, 10, 14, 11],
+      [`Rogue`, `13–16`, 10, 8, 9, 13, 9],
+      [`Rogue`, `17–20`, 9, 6, 8, 12, 7],
+      [`Rogue`, `21+`, 8, 4, 7, 11, 5],
+      [`Warrior`, `0`, 16, 18, 17, 20, 19],
+      [`Warrior`, `1–2`, 14, 16, 15, 17, 17],
+      [`Warrior`, `3–4`, 13, 15, 14, 16, 16],
+      [`Warrior`, `5–6`, 11, 13, 12, 13, 14],
+      [`Warrior`, `7–8`, 10, 12, 11, 12, 13],
+      [`Warrior`, `9–10`, 8, 10, 9, 9, 11],
+      [`Warrior`, `11–12`, 7, 9, 8, 8, 10],
+      [`Warrior`, `13–14`, 5, 7, 6, 5, 8],
+      [`Warrior`, `15–16`, 4, 6, 5, 4, 7],
+      [`Warrior`, `17+`, 3, 5, 4, 4, 6],
+      [`Wizard`, `1–5`, 14, 11, 13, 15, 12],
+      [`Wizard`, `6–10`, 13, 9, 11, 13, 10],
+      [`Wizard`, `11–15`, 11, 7, 9, 11, 8],
+      [`Wizard`, `16–20`, 10, 5, 7, 9, 6],
+      [`Wizard`, `21+`, 8, 3, 5, 7, 4]
+    ];
+
+    const ITEM_SAVES = [
+      [`Bone / Ivory`, 11, 16, 19, 6, 9, 3, 2, 8, 2],
+      [`Cloth`, 12, `-`, 19, `-`, 16, 13, 2, 18, 2],
+      [`Glass`, 5, 20, 19, 14, 7, 4, 6, 17, 2],
+      [`Leather`, 10, 3, 19, 2, 6, 4, 3, 13, 2],
+      [`Metal`, 13, 7, 17, 3, 6, 2, 2, 12, 2],
+      [`Oils`, 16, `-`, 19, `-`, 19, 17, 5, 19, 16],
+      [`Paper`, 16, 7, 19, `-`, 19, 19, 2, 19, 2],
+      [`Potions`, 15, `-`, 19, `-`, 17, 14, 13, 18, 15],
+      [`Rock`, 3, 17, 18, 8, 3, 2, 2, 14, 2],
+      [`Rope`, 12, 2, 19, `-`, 10, 6, 2, 9, 2],
+      [`Wood, thick`, 8, 10, 19, 2, 7, 5, 2, 12, 2],
+      [`Wood, thin`, 9, 13, 19, 2, 11, 9, 2, 10, 2]
+    ];
+
+    const REACTION_DATA = [
+      [`≤ 2`, `Friendly`, `Friendly`, `Friendly`, `Flight`, `1`],
+      [`3`, `Friendly`, `Friendly`, `Friendly`, `Flight`, `2`],
+      [`4`, `Friendly`, `Friendly`, `Flight`, `Flight`, `3`],
+      [`5`, `Friendly`, `Friendly`, `Flight`, `Flight`, `4`],
+      [`6`, `Friendly`, `Indifferent`, `Cautious`, `Cautious`, `5`],
+      [`7`, `Friendly`, `Indifferent`, `Cautious`, `Cautious`, `6`],
+      [`8`, `Indifferent`, `Indifferent`, `Cautious`, `Cautious`, `7`],
+      [`9`, `Indifferent`, `Indifferent`, `Cautious`, `Threatening`, `8`],
+      [`10`, `Indifferent`, `Indifferent`, `Threatening`, `Threatening`, `9`],
+      [`11`, `Indifferent`, `Indifferent`, `Threatening`, `Threatening`, `10`],
+      [`12`, `Cautious`, `Indifferent`, `Threatening`, `Threatening`, `9`],
+      [`13`, `Cautious`, `Cautious`, `Threatening`, `Hostile`, `8`],
+      [`14`, `Cautious`, `Cautious`, `Threatening`, `Hostile`, `7`],
+      [`15`, `Cautious`, `Cautious`, `Threatening`, `Hostile`, `6`],
+      [`16`, `Cautious`, `Cautious`, `Hostile`, `Hostile`, `5`],
+      [`17`, `Threatening`, `Threatening`, `Hostile`, `Hostile`, `4`],
+      [`18`, `Threatening`, `Threatening`, `Hostile`, `Hostile`, `3`],
+      [`19`, `Hostile`, `Hostile`, `Hostile`, `Hostile`, `2`],
+      [`20+`, `Hostile`, `Hostile`, `Hostile`, `Hostile`, `1`]
+    ];
+
+    // Economy items: [categoryKey, categoryLabel, name, cp, weightLb, notes]
+    const ECON_DATA = [
+      // WEAPONS (from Economics - Weapons)
+      [`weapons`, `Vapen`, `Axe, Battle`, 900, 3, `Storlek M · Typ S · Spd 4 · Skada 1d8 · Reach 1 · 3 dagar att smida`],
+      [`weapons`, `Vapen`, `Axe, Hand`, 350, 1.5, `Storlek S · Typ S · Spd 3 · Skada 1d6 · Range 5/10/15 yd · RoF 1`],
+      [`weapons`, `Vapen`, `Axe, Wood (2H)`, 550, 3.5, `Storlek L · Typ S · Spd 8 · Skada 1d8 · 2-hands`],
+      [`weapons`, `Vapen`, `Bow, Long`, 3500, 3, `Storlek L · Spd 5 · RoF 2 · Ej till häst · 25 dagar att tillverka`],
+      [`weapons`, `Vapen`, `Bow, Long Arrow (Bodkin / Broadhead)`, 25, 0.15, `Bodkin 20 cp (1d4, 70/140/210) · Broadhead 25 cp (1d6, 50/100/170)`],
+      [`weapons`, `Vapen`, `Bow, Short`, 2500, 2, `Storlek M · Spd 4 · RoF 2 · Kan skjutas till häst`],
+      [`weapons`, `Vapen`, `Bow, Short Arrow (Bodkin / Broadhead)`, 25, 0.15, `Bodkin 20 cp (1d4, 50/100/150) · Broadhead 25 cp (1d6, 35/70/120)`],
+      [`weapons`, `Vapen`, `Brass Knuckles`, 400, 1, `Storlek S · Typ B · Spd 3 · Skada 1d4`],
+      [`weapons`, `Vapen`, `Club`, 0, 2, `Storlek M · Typ B · Spd 4 · Skada 1d4`],
+      [`weapons`, `Vapen`, `Crossbow, Heavy`, 5000, 8, `Storlek L · Range 80/160/240 yd · RoF 1/2 (Spd 1 laddad)`],
+      [`weapons`, `Vapen`, `Crossbow, Heavy Quarrel (Skäkta)`, 15, 0.2, `Typ P · Skada 1d8+1`],
+      [`weapons`, `Vapen`, `Crossbow, Light`, 3500, 4.5, `Storlek M · Spd 10 (1 laddad) · Range 60/120/180 yd · RoF 1`],
+      [`weapons`, `Vapen`, `Crossbow, Light Quarrel (Skäkta)`, 10, 0.1, `Typ P · Skada 1d6+1`],
+      [`weapons`, `Vapen`, `Dagger`, 300, 1, `Storlek S · Typ P · Spd 2 · Skada 1d4 · Range 5/10/15 yd · RoF 2`],
+      [`weapons`, `Vapen`, `Dagger, Throwing`, 375, 0.5, `Storlek S · Typ P · Spd 2 · Skada 1d3 · Range 15/30/50 yd · RoF 3`],
+      [`weapons`, `Vapen`, `Hammer, War`, 650, 3, `Storlek M · Typ B/P · Spd 5 · Skada 1d4+1 (+2 vs plate) · Range 5/10/15`],
+      [`weapons`, `Vapen`, `Hammer, Sledge (2H)`, 1500, 10, `Storlek L · Typ B · Spd 12 · Skada 1d10 · 2-hands`],
+      [`weapons`, `Vapen`, `Javelin`, 100, 1.5, `Storlek M · Typ P · Spd 5 · Skada 1d6 · Range 20/40/60 yd · RoF 1`],
+      [`weapons`, `Vapen`, `Knife, Small`, 90, 0.5, `Storlek S · Typ P · Spd 2 · Skada 1d3 · Range 5/10/15 yd`],
+      [`weapons`, `Vapen`, `Lance`, 1000, 8, `Storlek L · Typ P · Spd 8 · Skada 2d4 (2d8 charge, crit 4d8–8d8) · Reach 2`],
+      [`weapons`, `Vapen`, `Mace / Flail (Morgonstjärna)`, 1200, 3, `Storlek M · Typ B · Spd 6 · Skada 1d6+1 · Reach 1`],
+      [`weapons`, `Vapen`, `Pick Axe (2H)`, 500, 5, `Storlek M · Typ P · Spd 7 · Skada 1d6 · 2-hands`],
+      [`weapons`, `Vapen`, `Polearm, Bardiche`, 2000, 5, `Storlek L · Typ S · Spd 8 · Skada 1d10 · Reach 1`],
+      [`weapons`, `Vapen`, `Polearm, Bec De Corbin`, 2200, 6, `Storlek L · Typ B · Spd 8 · Skada 1d8+1 · Reach 1`],
+      [`weapons`, `Vapen`, `Polearm, Halberd / Glaive / Partisan`, 2000, 5, `Storlek L · Typ S/P · Spd 9 · Skada 1d10 · Reach 2`],
+      [`weapons`, `Vapen`, `Polearm, Spear, Long`, 450, 6, `Storlek L · Typ P · Spd 8 · Skada 2d4 · Reach 2`],
+      [`weapons`, `Vapen`, `Polearm, Spear, Short`, 300, 3, `Storlek M · Typ P · Spd 5 · Skada 2d4 · Range 10/20/30 yd · RoF 1`],
+      [`weapons`, `Vapen`, `Quarterstaff`, 50, 2, `Storlek L · Typ B · Spd 4 · Skada 1d4+1`],
+      [`weapons`, `Vapen`, `Scythe / Sickle`, 350, 5, `Scythe 350 cp (1d8, -4 hit) · Sickle 150 cp (1d4, -2 hit)`],
+      [`weapons`, `Vapen`, `Sling + Bullet / Stone`, 10, 0.25, `Sling 10 cp (Spd 8) · Bullet 15 cp (1d6, 50/100/200) · Stone 0 cp (1d4, 40/80/160)`],
+      [`weapons`, `Vapen`, `Sword, Arming (Långsvärd)`, 3000, 3, `Storlek M · Typ S/P · Spd 5 · Skada 1d8 · 8 dagar att smida`],
+      [`weapons`, `Vapen`, `Sword, Scimitar`, 3000, 3, `Storlek M · Typ S · Spd 5 · Skada 1d8`],
+      [`weapons`, `Vapen`, `Sword, Short`, 2000, 2, `Storlek S · Typ P · Spd 3 · Skada 1d6`],
+      [`weapons`, `Vapen`, `Sword, Two-Handed`, 5000, 5.5, `Storlek L · Typ S · Spd 10 · Skada 1d10 · 14 dagar att smida`],
+      [`weapons`, `Vapen`, `Trident`, 1600, 4, `Storlek M · Typ P · Spd 6 · Skada 2d3`],
+
+      // ARMOR & SHIELDS (from Economics - Armor - Partial)
+      [`armor`, `Rustning`, `Gambeson, Body`, 500, 8, `AC Bonus +2 · 0.5 vecka att tillverka`],
+      [`armor`, `Rustning`, `Leather, Full`, 1000, 15, `AC Bonus +3 · 1 vecka att tillverka`],
+      [`armor`, `Rustning`, `Leather, Body / Limbs`, 500, 9, `Body +2 AC (9 lb) eller Limbs +1 AC (6 lb)`],
+      [`armor`, `Rustning`, `Chain, Full (Ringbrynja)`, 8000, 40, `AC Bonus +5 · 10 veckor att tillverka`],
+      [`armor`, `Rustning`, `Chain, Body`, 3000, 15, `AC Bonus +3 · 4 veckor`],
+      [`armor`, `Rustning`, `Chain, Limbs`, 5000, 25, `AC Bonus +2 · 6 veckor`],
+      [`armor`, `Rustning`, `Plate, Full (Helrustning)`, 700000, 70, `AC Bonus +9 · 16 veckor att smida`],
+      [`armor`, `Rustning`, `Plate, Cuirass`, 100000, 20, `AC Bonus +4 · 4 veckor`],
+      [`armor`, `Rustning`, `Plate, Body`, 150000, 30, `AC Bonus +5 · 6 veckor`],
+      [`armor`, `Rustning`, `Plate, Limbs`, 550000, 40, `AC Bonus +4 · 10 veckor`],
+      [`armor`, `Rustning`, `Helm, Chain`, 1000, 2, `AC Bonus +1 · Ringbrynja över stoppning · 1.5 vecka`],
+      [`armor`, `Rustning`, `Helm, Full`, 4000, 5, `AC Bonus +2 · Metallhjälm med stoppning · 2.5 veckor`],
+      [`armor`, `Rustning`, `Shield, Buckler (Bocklare)`, 300, 5, `AC Bonus +1 · 0.5 vecka`],
+      [`armor`, `Rustning`, `Shield, Aspis (Sköld)`, 1000, 16, `AC Bonus +2 · 1 vecka`],
+
+      // ADVENTURING GEAR (from Economics - Gear)
+      [`gear`, `Äventyrsutrustning`, `Anvil (Städ)`, 7500, 100, `Smedjeutrustning`],
+      [`gear`, `Äventyrsutrustning`, `Bag, Backpack / Satchel`, 200, 1.5, `Backpack 200 cp · Satchel 80 cp (1 lb) · Hand bag 40 cp`],
+      [`gear`, `Äventyrsutrustning`, `Bag, Belt Pouch (Cloth / Leather)`, 40, 0.3, `Leather 40 cp · Cloth 10 cp`],
+      [`gear`, `Äventyrsutrustning`, `Barrel (40 gal) / Small Keg (6 gal)`, 250, 70, `40 gal tunna 250 cp · Small Keg 100 cp (8 lb)`],
+      [`gear`, `Äventyrsutrustning`, `Bedroll / Blanket (Common / Winter)`, 150, 5, `Bedroll 150 cp · Common blanket 60 cp · Winter 200 cp`],
+      [`gear`, `Äventyrsutrustning`, `Book, 50 / 100 pages blank`, 3000, 2, `50 sidor 3 000 cp · 100 sidor 5 500 cp`],
+      [`gear`, `Äventyrsutrustning`, `Book, Spellbook (50 / 100 pages)`, 12000, 3, `50 sidor 12 000 cp · 100 sidor 22 000 cp · Väderskyddad`],
+      [`gear`, `Äventyrsutrustning`, `Bottle, Ceramic / Glass`, 200, 0.5, `Glasflaska 200 cp · Keramik 10 cp`],
+      [`gear`, `Äventyrsutrustning`, `Caltrop (1 st, 25 för 5x5 ft)`, 15, 0.1, `375 cp för att täcka en 5x5 ft ruta`],
+      [`gear`, `Äventyrsutrustning`, `Candle (Ljus)`, 10, 1, `Brinntid 40 timmar`],
+      [`gear`, `Äventyrsutrustning`, `Chain, Light / Heavy (per ft)`, 100, 1, `Light 100 cp/ft (1 lb) · Heavy 400 cp/ft (3 lb)`],
+      [`gear`, `Äventyrsutrustning`, `Chest, Wooden (Small / Med / Large)`, 150, 16, `Small 100 cp (40 lb) · Med 150 cp (70 lb) · Large 200 cp (100 lb)`],
+      [`gear`, `Äventyrsutrustning`, `Chest, Metal (Small / Med / Large)`, 3000, 14, `Tiny 1000 cp · Small 2000 cp · Med 3000 cp · Large 4000 cp`],
+      [`gear`, `Äventyrsutrustning`, `Climbing: Crampon / Harness / Ice Pick`, 400, 2, `Crampons 400 cp · Harness 200 cp · Ice pick 400 cp · Piton 20 cp`],
+      [`gear`, `Äventyrsutrustning`, `Coffin (Simple / Nice / Fancy)`, 100, 20, `Simple 100 cp · Nice 1 000 cp · Fancy 10 000 cp`],
+      [`gear`, `Äventyrsutrustning`, `Compass / Hourglass / Spyglass`, 4000, 1, `Compass 4 000 cp · Hourglass 2 500 cp · Spyglass 50 000 cp`],
+      [`gear`, `Äventyrsutrustning`, `Crowbar / Shovel / Pick Axe`, 300, 5, `Crowbar 300 cp · Shovel 200 cp · Pick Axe 500 cp`],
+      [`gear`, `Äventyrsutrustning`, `Grappling Hook (Änterhake)`, 800, 4, `Klättring`],
+      [`gear`, `Äventyrsutrustning`, `Ladder, 10' (Stege)`, 20, 20, `Trästege`],
+      [`gear`, `Äventyrsutrustning`, `Lamp, Oil / Lantern (Hooded / Bullseye)`, 700, 2, `Oil lamp 50 cp · Hooded 700 cp · Bullseye 1 200 cp`],
+      [`gear`, `Äventyrsutrustning`, `Lock (Damaged / Common / Good / Excellent / Superb)`, 1000, 2, `Damaged 100 · Common 1000 · Good 5000 · Excellent 10000 · Superb 30000 cp`],
+      [`gear`, `Äventyrsutrustning`, `Magnifying Glass / Small Mirror`, 10000, 1, `Förstoringsglas 10 000 cp · Liten spegel 1 000 cp`],
+      [`gear`, `Äventyrsutrustning`, `Manacles (Handbojor)`, 3000, 3, `Låsbara bojor`],
+      [`gear`, `Äventyrsutrustning`, `Map (Rough / Detailed)`, 1000, 0.1, `Grov karta 1 000 cp · Detaljerad 10 000 cp`],
+      [`gear`, `Äventyrsutrustning`, `Medical Kit (Förbandslåda)`, 200, 2, `Nål, tråd, bandage, sprit, rakblad`],
+      [`gear`, `Äventyrsutrustning`, `Mess Kit / Cooking Skillet / Pot`, 200, 2, `Mess Kit 200 cp · Skillet 300 cp · Small Pot 600 cp`],
+      [`gear`, `Äventyrsutrustning`, `Oil, Lamp, Pint (16 oz = 4 flasks)`, 20, 1, `1 flaska ger 3h brinntid i lykta eller 2 fackel-påfyllningar`],
+      [`gear`, `Äventyrsutrustning`, `Paper / Parchment / Papyrus (per ark)`, 100, 0, `Paper 100 cp · Parchment 60 cp · Papyrus 30 cp`],
+      [`gear`, `Äventyrsutrustning`, `Ink, Black / Colored & Writing Kit`, 800, 0.1, `Svart bläck 800 cp · Färgat 1 000 cp · Writing Kit 2 000 cp`],
+      [`gear`, `Äventyrsutrustning`, `Rope, Thin / Thick / Silk (50')`, 100, 8, `Thin 100 cp (8 lb) · Thick 300 cp (24 lb) · Silk 2 000 cp (5 lb)`],
+      [`gear`, `Äventyrsutrustning`, `Tent (Small / Large / Pavilion)`, 200, 3, `Small 200 cp · Large 1 200 cp · Pavilion 10 000 cp`],
+      [`gear`, `Äventyrsutrustning`, `Tinderbox (Elddon)`, 50, 1, `Flinta, stål och fnöske`],
+      [`gear`, `Äventyrsutrustning`, `Torch (Fackla)`, 20, 2, `30 min brinntid, kan återfyllas med lampolja`],
+      [`gear`, `Äventyrsutrustning`, `Trap, Bear (Björnsax)`, 7500, 40, `Tung fälla`],
+      [`gear`, `Äventyrsutrustning`, `Waterskin / Whetstone / Whistle`, 80, 1, `Waterskin 80 cp · Whetstone 20 cp · Whistle 80 cp`],
+
+      // FOOD & LODGING (from Economics - Inn Costs & Food)
+      [`food`, `Mat & Logi`, `Beer / Ale, Pint`, 3, 1, `1/8 gallon · Tavernan Gabriela's`],
+      [`food`, `Mat & Logi`, `Beer / Ale, Barrel (40–55 gal)`, 500, 400, `40 gal 500 cp · 55 gal 880 cp`],
+      [`food`, `Mat & Logi`, `Wine, Glass (Common / Fine)`, 5, 0.5, `Vanligt 5 cp · Fint vin 50 cp (1/16 gallon)`],
+      [`food`, `Mat & Logi`, `Wine, Barrel (Common / Fine, 40 gal)`, 1600, 350, `Vanligt 1 600 cp · Fint 16 000 cp`],
+      [`food`, `Mat & Logi`, `Mead, Barrel (Mjöd, 55 gal)`, 3500, 450, `Stor tunna mjöd`],
+      [`food`, `Mat & Logi`, `Lodging, Poor (Delad sal + mat)`, 10, 0, `10 cp / natt · Enkel logi och mager måltid`],
+      [`food`, `Mat & Logi`, `Lodging, Common (Privat rum + mat)`, 50, 0, `50 cp / natt · Privat rum och grundläggande måltider`],
+      [`food`, `Mat & Logi`, `Rations, Standard (1 dag/vecka)`, 20, 3, `Färsk frukt, ost, bröd, torkat kött · Hållbarhet 1 vecka`],
+      [`food`, `Mat & Logi`, `Rations, Dry (Torra ransoner)`, 60, 2, `Torkad frukt, kött, nötter, hårdbröd · Hållbarhet 6 mån`],
+      [`food`, `Mat & Logi`, `Cheese (Ost, 1 lb)`, 50, 1, `Färskvara / lagrad`],
+      [`food`, `Mat & Logi`, `Honey / Honeycake (1 lb)`, 200, 1, `Honung 200 cp/lb · Honungskaka 200 cp/lb`],
+      [`food`, `Mat & Logi`, `Salt (1 lb / 10 lb trade)`, 70, 1, `1 lb 70 cp · Parti 10 lb 600 cp`],
+
+      // SERVICES (from Economics - Services)
+      [`services`, `Tjänster`, `Bath (Bad)`, 3, 0, `30 minuter`],
+      [`services`, `Tjänster`, `Laundry (Tvätt, liten omgång)`, 2, 0, `1 dag`],
+      [`services`, `Tjänster`, `Physician (Läkare / Besök)`, 100, 0, `100 cp/besök eller timme (200 cp/dag, 6000 cp/vecka exklusiv)`],
+      [`services`, `Tjänster`, `Guide, City (Stadsguide)`, 30, 0, `Per dag`],
+      [`services`, `Tjänster`, `Guide, Wilds (Vildmarksguide)`, 100, 0, `Per dag + omkostnader`],
+      [`services`, `Tjänster`, `Messenger, Intracity / Intercity`, 10, 0, `Inom stan 10 cp/tim · Mellan städer 100 cp/dag`],
+      [`services`, `Tjänster`, `Scribe / Minstrel`, 100, 0, `Skrivare 100 cp/dag (+material) · Trubadur 50 cp/timme`],
+      [`services`, `Tjänster`, `Stabling / Torchbearer`, 10, 0, `Stallplats 10 cp/dag · Fackelbärare 10 cp/dag`],
+      [`services`, `Tjänster`, `Transport, Wagon / Boat / Carriage`, 10, 0, `Vagn 10 cp/dag · Båt eller Droska 100 cp/dag`],
+
+      // CLOTHING (from Economics - Clothing)
+      [`clothing`, `Kläder`, `Boots (Soft / Riding / Hard)`, 100, 2, `Soft 100 cp · Riding 300 cp · Hard 350 cp (3 lb)`],
+      [`clothing`, `Kläder`, `Cloak, Wool / Fur`, 150, 10, `Ylle 150 cp (10 lb) · Päls 5 000 cp (30 lb)`],
+      [`clothing`, `Kläder`, `Cape (Common / Fancy) & Cowl`, 20, 0.5, `Cape Common 20 cp · Fancy 400 cp · Cowl 20–50 cp`],
+      [`clothing`, `Kläder`, `Tunic / Gown / Robe (Common)`, 80, 0.5, `Tunic 80 cp · Robe 90 cp · Gown 120 cp · Embroidered 1 600–2 400 cp`],
+      [`clothing`, `Kläder`, `Jacket (Cloth / Leather / Silk)`, 400, 1, `Cloth 400 cp · Leather 3 000 cp · Silk 8 000 cp`],
+      [`clothing`, `Kläder`, `Breeches / Gloves / Belt / Shoes`, 200, 1, `Breeches 200 cp · Gloves/Shoes 100 cp · Belt 30 cp`],
+      [`clothing`, `Kläder`, `Makeup Kit / Perfume`, 3000, 0.25, `Makeup Kit 3 000 cp · Parfym (flaska) 500 cp`],
+
+      // ANIMALS & TRANSPORT (from Economics - Animals & Animal Gear + Vehicles)
+      [`animals`, `Djur & Transport`, `Chicken / Cat / Common Dog`, 5, 2, `Kyckling 5 cp · Katt 20 cp · Vanlig hund 30 cp`],
+      [`animals`, `Djur & Transport`, `Dog, War / Hunting / Guard`, 1500, 50, `War 1 000 cp · Hunting/Tracking 1 500 cp · Guard 2 500 cp (100 cp/mån)`],
+      [`animals`, `Djur & Transport`, `Donkey / Mule / Ass`, 800, 900, `MV 12 · Lyft 540 lb · Drag 2 700 lb · Underhåll 50 cp/mån`],
+      [`animals`, `Djur & Transport`, `Ox / Milk Cow / Bull`, 3000, 1600, `Oxe 3 000 cp (MV 15) · Mjölkko 2 000 cp · Tjur 4 000 cp`],
+      [`animals`, `Djur & Transport`, `Horse, Riding (Ridhäst)`, 7500, 1000, `MV 24 · Lyft 600 lb · Drag 3 000 lb · Underhåll 900 cp/mån`],
+      [`animals`, `Djur & Transport`, `Horse, War Light (Lätt stridshäst)`, 15000, 1000, `MV 24 · Underhåll 900 cp/mån`],
+      [`animals`, `Djur & Transport`, `Horse, War Heavy (Tung stridshäst)`, 30000, 1700, `MV 15 · Lyft 1 020 lb · Drag 5 100 lb · Underhåll 1 300 cp/mån`],
+      [`animals`, `Djur & Transport`, `Horse, Draft (Draghäst)`, 20000, 1700, `MV 12 · Drag 5 100 lb · Underhåll 1 300 cp/mån`],
+      [`animals`, `Djur & Transport`, `Saddle, Pack / Riding + Bags`, 1000, 25, `Riding 1 000 cp · Pack 500 cp · Saddle Bags 300–400 cp`],
+      [`animals`, `Djur & Transport`, `Barding, Chain / Plate (Hästrustning)`, 50000, 70, `Chain 50 000 cp (70 lb) · Plate 200 000 cp (85 lb)`],
+      [`animals`, `Djur & Transport`, `Kärra (Cart, 2-hjulig) + Sele`, 2500, 200, `Kärra ca 2 500 cp · Cart Harness 200 cp`],
+      [`animals`, `Djur & Transport`, `Vagn, Öppen (Wagon, Open)`, 5000, 600, `4-hjulig transportvagn`],
+      [`animals`, `Djur & Transport`, `Vagn, Täckt (Wagon, Covered)`, 6000, 800, `Väderskyddad 4-hjulig vagn`],
+      [`animals`, `Djur & Transport`, `Kanot / Roddbåt (Canoe / Rowboat)`, 1500, 90, `Kanot ca 1 500 cp · Roddbåt ca 4 000 cp (flodtrafik Moonspill)`],
+
+      // JOBS & WAGES (from Economics - Jobs)
+      [`jobs`, `Yrken & Löner`, `Daglönare / Piga / Dräng (Laborer / Maid)`, 10, 0, `10 cp/dag · 60 cp/v · 250 cp/mån · 3 000 cp/år`],
+      [`jobs`, `Yrken & Löner`, `Bonde / Fiskare (Farmer / Fisherman)`, 15, 0, `15 cp/dag · 90 cp/v · 375 cp/mån · 4 500 cp/år (fri mat)`],
+      [`jobs`, `Yrken & Löner`, `Herde / Gruvarbetare / Skogshuggare`, 30, 0, `Herder 25 cp/dag · Miner/Forester/Sailor 30 cp/dag`],
+      [`jobs`, `Yrken & Löner`, `Bagare / Slaktare / Kryddhandlare`, 40, 0, `40 cp/dag · 240 cp/v · 1 000 cp/mån · 12 000 cp/år`],
+      [`jobs`, `Yrken & Löner`, `Vakt / Murare / Trubadur (Watchman)`, 50, 0, `50 cp/dag · 300 cp/v · 1 250 cp/mån · 15 000 cp/år`],
+      [`jobs`, `Yrken & Löner`, `Krukmakare / Vävare / Skräddare / Garvare`, 75, 0, `Potter/Weaver 60 cp/dag · Brewer/Dyer/Tailor/Tanner 75 cp/dag`],
+      [`jobs`, `Yrken & Löner`, `Lädermakare / Kusk / Legoknekt (Foot)`, 100, 0, `100 cp/dag · 600 cp/v · 2 500 cp/mån · 30 000 cp/år`],
+      [`jobs`, `Yrken & Löner`, `Snickare / Skrivare / Jägare / Mjölnare`, 150, 0, `150 cp/dag · 900 cp/v · 3 750 cp/mån · 45 000 cp/år`],
+      [`jobs`, `Yrken & Löner`, `Kock / Skeppsbyggare / By-sheriff / Läkare`, 200, 0, `200 cp/dag · 1 200 cp/v · 5 000 cp/mån · 60 000 cp/år`],
+      [`jobs`, `Yrken & Löner`, `Ryttarlegoknekt / Värdshusvärd (Stad)`, 300, 0, `Merc Horse 300 cp/dag · Innkeeper Town 250 cp/dag`],
+      [`jobs`, `Yrken & Löner`, `Smed / Riddare i följe / Stads-sheriff`, 400, 0, `400 cp/dag · 2 400 cp/v · 10 000 cp/mån · 120 000 cp/år`],
+      [`jobs`, `Yrken & Löner`, `Vapensmed / Låssmed (Smith, Weapon)`, 600, 0, `600 cp/dag · 3 600 cp/v · 15 000 cp/mån · 180 000 cp/år`],
+      [`jobs`, `Yrken & Löner`, `Barägare (Stad) / Godsägande Riddare`, 1000, 0, `1 000 cp/dag · 6 000 cp/v · 25 000 cp/mån · 300 000 cp/år`],
+
+      // ALCHEMY & BLACK MARKET (from Economics - Blackmarket + campaign items)
+      [`alchemy`, `Alkemi & Svart marknad`, `Lock Picking Kit (Dyrkset)`, 3000, 2, `Dyrkar, liten hammare och mejsel i läderfodral`],
+      [`alchemy`, `Alkemi & Svart marknad`, `Cane Sword (Käppvärja)`, 5000, 3, `Kortsvärd dolt i en käpp`],
+      [`alchemy`, `Alkemi & Svart marknad`, `Pin Ring (Giftring)`, 5000, 0, `Ring med dold nål och behållare för gift`],
+      [`alchemy`, `Alkemi & Svart marknad`, `Forged Documents (Förfalskade dokument)`, 10000, 0, `10 000 cp per sida`],
+      [`alchemy`, `Alkemi & Svart marknad`, `Falsified Signet Rings (Falsk sigillring)`, 50000, 0, `Äkta signetring kostar 500 cp`],
+      [`alchemy`, `Alkemi & Svart marknad`, `Motgift (Antivenom / Antitoxin)`, 2500, 0.5, `+4 till Save vs Poison eller neutraliserar svagare gift`],
+      [`alchemy`, `Alkemi & Svart marknad`, `Syrablåsa (Acid Vial)`, 1000, 0.5, `Kastvapen · 2d4 syraskada vid träff (+1d4 stänk)`],
+      [`alchemy`, `Alkemi & Svart marknad`, `Flash Powder / Rökbomb (Smoke Bomb)`, 1500, 0.5, `Bländar 1 runda (Save vs Spell) / rökmoln 20 ft radie`],
+      [`alchemy`, `Alkemi & Svart marknad`, `Sömngivande preparat (Sleeping Draught)`, 4000, 0.2, `Ingested · Save vs Poison eller djup sömn i 1d4 timmar`],
+      [`alchemy`, `Alkemi & Svart marknad`, `Ockult svartmarknad (Dwarf Liver / Halfling Foot / Horn / Ears)`, 7500, 0.5, `Dwarf Liver 7 500 · Halfling Foot 10 000 · Minotaur Horn 20 000 · Elf Ears 25 000 cp`],
+      [`alchemy`, `Alkemi & Svart marknad`, `Assassination (Commoner / Servant / Merchant / Priest / Noble)`, 5000, 0, `Commoner 5 000 · Servant 7 000 · Merchant 20 000 · Priest 50 000 · Noble 250 000 cp`],
+
+      // MAGIC TOOLS & COMPONENTS
+      [`magic`, `Magiska verktyg`, `Ljussten (Continual Light Stone)`, 15000, 0.2, `Permanent dagsljus i 60 ft radie (täcks lätt i pung)`],
+      [`magic`, `Magiska verktyg`, `Hydrofobisk regnkappa (Waterproof Cloak)`, 8000, 3, `Håller bäraren och utrustning helt torr i skyfall`],
+      [`magic`, `Magiska verktyg`, `Kylsten för dryck (Chilling Stone)`, 4500, 0.5, `Kyler vätska till källtemperatur i upp till 8 timmar`],
+      [`magic`, `Magiska verktyg`, `Signet Ring (Äkta) / Blank Spellbook`, 500, 0.1, `Signetring 500 cp · Blank 50p spellbook 12 000 cp`]
+    ];
+
+    // ========= STATE =========
+    const DEFAULT_STATE = {
+      activeTab: `combat`,
+      econFilter: `all`,
+      searchQuery: ``,
+      calcsVisible: true,
+      thaco: 20,
+      targetAc: 6,
+      armorMod: `0`,
+      moraleBase: `10`,
+      moraleCustom: 0,
+      coins: { cp: 0, sp: 0, ep: 0, gp: 1, pp: 0 },
+      selectedTurn: { row: 0, col: 0 },
+      cart: []
+    };
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let persistTimer = null;
+
+    function scheduleSave() {
+      clearTimeout(persistTimer);
+      persistTimer = setTimeout(async () => {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          try {
+            await window.notebookAppApi.setAppState(appState);
+          } catch (e) { /* ignore persistence errors */ }
+        }
+      }, 200);
+    }
+
+    // ========= RENDER TABLES =========
+    function renderTurningTable() {
+      const tbody = document.getElementById(`turning-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = TURNING_DATA.map((row, rIdx) => {
+        const cells = row.slice(1).map((val, cIdx) => {
+          let cls = `center turn-cell`;
+          if (val === `T`) cls += ` tag-sky`;
+          else if (val === `D` || val === `D*`) cls += ` tag-good`;
+          else if (val === `-`) cls += ` kpi-sub`;
+          const isSelected = appState.selectedTurn && appState.selectedTurn.row === rIdx && appState.selectedTurn.col === cIdx;
+          if (isSelected) cls += ` is-selected`;
+          return `<td class="${cls}" onclick="selectTurnCell(${rIdx}, ${cIdx})">${val}</td>`;
+        }).join(``);
+        return `<tr><td><strong>${row[0]}</strong></td>${cells}</tr>`;
+      }).join(``);
+      updateTurnSelectionLabel();
+    }
+
+    function selectTurnCell(rIdx, cIdx) {
+      appState.selectedTurn = { row: rIdx, col: cIdx };
+      renderTurningTable();
+      scheduleSave();
+    }
+
+    function updateTurnSelectionLabel() {
+      const el = document.getElementById(`turn-selection-info`);
+      if (!el || !appState.selectedTurn) return;
+      const r = TURNING_DATA[appState.selectedTurn.row];
+      if (!r) return;
+      const val = r[appState.selectedTurn.col + 1];
+      const lvl = TURN_LEVELS[appState.selectedTurn.col];
+      el.textContent = `Valt: Präst Lvl ${lvl} mot ${r[0]} → Behöver: ${val}`;
+    }
+
+    function rollTurning() {
+      const out = document.getElementById(`turn-roll-out`);
+      if (!out) return;
+      const r = TURNING_DATA[appState.selectedTurn.row];
+      const val = r[appState.selectedTurn.col + 1];
+      const count = (Math.floor(Math.random() * 6) + 1) + (Math.floor(Math.random() * 6) + 1);
+      if (val === `-`) {
+        out.innerHTML = `<span class="tag tag-deadly">Omöjligt (—)</span> på denna nivå.`;
+        return;
+      }
+      if (val === `T`) {
+        const dur = (Math.floor(Math.random() * 4) + 1) + (Math.floor(Math.random() * 4) + 1) + (Math.floor(Math.random() * 4) + 1);
+        out.innerHTML = `<span class="tag tag-sky">Auto Turn!</span> <strong>${count} st</strong> odöda flyr i <strong>${dur} rundor</strong>.`;
+        return;
+      }
+      if (val === `D` || val === `D*`) {
+        const extra = val === `D*` ? (Math.floor(Math.random() * 4) + 1) : 0;
+        out.innerHTML = `<span class="tag tag-good">Auto Destroy (${val})!</span> <strong>${count + extra} st</strong> odöda förintas till stoft.`;
+        return;
+      }
+      const d20 = Math.floor(Math.random() * 20) + 1;
+      const need = parseInt(val, 10);
+      if (d20 >= need) {
+        const dur = (Math.floor(Math.random() * 4) + 1) + (Math.floor(Math.random() * 4) + 1) + (Math.floor(Math.random() * 4) + 1);
+        out.innerHTML = `Slag <strong>${d20}</strong> (&ge; ${need}): <span class="tag tag-good">Lyckat!</span> <strong>${count} st</strong> vänds i ${dur} rundor.`;
+      } else {
+        out.innerHTML = `Slag <strong>${d20}</strong> (&lt; ${need}): <span class="tag tag-deadly">Misslyckat!</span> De odöda påverkas ej.`;
+      }
+    }
+
+    function renderPoisonTable() {
+      const tbody = document.getElementById(`poison-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = POISON_DATA.map(p => `
+        <tr>
+          <td class="center"><strong>${p[0]}</strong></td>
+          <td>${p[1]}</td>
+          <td class="mono">${p[2]}</td>
+          <td><span class="tag tag-${p[4]}">${p[3]}</span></td>
+        </tr>
+      `).join(``);
+    }
+
+    function renderCharSaves() {
+      const tbody = document.getElementById(`char-saves-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = CHAR_SAVES.map(s => `
+        <tr>
+          <td><strong>${s[0]}</strong></td>
+          <td class="mono">${s[1]}</td>
+          <td class="center">${s[2]}</td>
+          <td class="center">${s[3]}</td>
+          <td class="center">${s[4]}</td>
+          <td class="center">${s[5]}</td>
+          <td class="center">${s[6]}</td>
+        </tr>
+      `).join(``);
+    }
+
+    function renderItemSaves() {
+      const tbody = document.getElementById(`item-saves-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = ITEM_SAVES.map(r => `
+        <tr>
+          <td><strong>${r[0]}</strong></td>
+          <td class="center">${r[1]}</td><td class="center">${r[2]}</td><td class="center">${r[3]}</td>
+          <td class="center">${r[4]}</td><td class="center">${r[5]}</td><td class="center">${r[6]}</td>
+          <td class="center">${r[7]}</td><td class="center">${r[8]}</td><td class="center">${r[9]}</td>
+        </tr>
+      `).join(``);
+    }
+
+    function renderReactionTable() {
+      const tbody = document.getElementById(`reaction-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = REACTION_DATA.map(r => {
+        const badge = (txt) => {
+          if (txt === `Friendly`) return `<span class="tag tag-good">${txt}</span>`;
+          if (txt === `Hostile` || txt === `Flight`) return `<span class="tag tag-deadly">${txt}</span>`;
+          if (txt === `Threatening`) return `<span class="tag tag-warn">${txt}</span>`;
+          return txt;
+        };
+        return `
+          <tr>
+            <td class="center"><strong>${r[0]}</strong></td>
+            <td>${badge(r[1])}</td><td>${badge(r[2])}</td><td>${badge(r[3])}</td><td>${badge(r[4])}</td>
+            <td class="num">${r[5]}%</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function renderEconomyTable() {
+      const tbody = document.getElementById(`econ-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = ECON_DATA.map((item, idx) => {
+        const gpVal = (item[3] / 100).toFixed(item[3] % 100 === 0 ? 0 : 2);
+        return `
+          <tr data-cat="${item[0]}">
+            <td><span class="tag tag-sky">${item[1]}</span></td>
+            <td><strong>${item[2]}</strong></td>
+            <td class="num">${item[3].toLocaleString(`sv-SE`)} cp</td>
+            <td class="num tag-gold">${gpVal} gp</td>
+            <td class="num">${item[4] > 0 ? item[4] + ` lb` : `—`}</td>
+            <td>${item[5]}</td>
+            <td class="center"><button type="button" class="mini-btn btn-primary" onclick="addToCart(${idx})" aria-label="Lägg till ${item[2]} i kvitto">+</button></td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    // ========= CALCULATORS =========
+    function calcThac0() {
+      const thacoEl = document.getElementById(`thaco-val`);
+      const acEl = document.getElementById(`target-ac`);
+      const armorEl = document.getElementById(`armor-type-mod`);
+      const outNeed = document.getElementById(`thac0-needed`);
+      const outChance = document.getElementById(`thac0-chance`);
+      const outSum = document.getElementById(`thac0-mod-sum`);
+      if (!thacoEl || !acEl || !armorEl || !outNeed || !outChance || !outSum) return;
+
+      const thaco = parseInt(thacoEl.value, 10) || 20;
+      const ac = parseInt(acEl.value, 10) || 0;
+      let mod = parseInt(armorEl.value, 10) || 0;
+
+      const checks = document.querySelectorAll(`#thac0-mods input[type="checkbox"]:checked`);
+      checks.forEach(c => { mod += parseInt(c.value, 10) || 0; });
+
+      // AD&D 2e: Roll + mod >= THAC0 - AC  =>  Needed d20 = THAC0 - AC - mod
+      const rawNeeded = thaco - ac - mod;
+      const effectiveNeeded = Math.max(2, Math.min(20, rawNeeded));
+      const chance = Math.max(5, Math.min(95, (21 - effectiveNeeded) * 5));
+
+      outNeed.textContent = `${effectiveNeeded}+`;
+      outChance.textContent = `${chance}% träff`;
+      outSum.textContent = `Mod: ${mod >= 0 ? `+` + mod : mod} (Bas: ${thaco - ac}+)`;
+
+      appState.thaco = thaco;
+      appState.targetAc = ac;
+      appState.armorMod = armorEl.value;
+      scheduleSave();
+    }
+
+    function rollThac0() {
+      const thacoEl = document.getElementById(`thaco-val`);
+      const acEl = document.getElementById(`target-ac`);
+      const armorEl = document.getElementById(`armor-type-mod`);
+      const out = document.getElementById(`thac0-roll-out`);
+      if (!thacoEl || !acEl || !armorEl || !out) return;
+
+      const thaco = parseInt(thacoEl.value, 10) || 20;
+      const ac = parseInt(acEl.value, 10) || 0;
+      let mod = parseInt(armorEl.value, 10) || 0;
+      document.querySelectorAll(`#thac0-mods input[type="checkbox"]:checked`).forEach(c => {
+        mod += parseInt(c.value, 10) || 0;
+      });
+      const rawNeeded = thaco - ac - mod;
+      const effectiveNeeded = Math.max(2, Math.min(20, rawNeeded));
+      const d20 = Math.floor(Math.random() * 20) + 1;
+      const acHit = thaco - (d20 + mod);
+
+      if (d20 === 20) {
+        out.innerHTML = `Slag <strong>20</strong>: <span class="tag tag-good">Naturlig 20 — Alltid träff!</span> (Träffar AC ${acHit})`;
+      } else if (d20 === 1) {
+        out.innerHTML = `Slag <strong>1</strong>: <span class="tag tag-deadly">Naturlig 1 — Alltid miss!</span>`;
+      } else if (d20 >= effectiveNeeded) {
+        out.innerHTML = `Slag <strong>${d20}</strong> (&ge; ${effectiveNeeded}): <span class="tag tag-good">Träff!</span> (Träffar ner till AC ${acHit})`;
+      } else {
+        out.innerHTML = `Slag <strong>${d20}</strong> (&lt; ${effectiveNeeded}): <span class="tag tag-deadly">Miss!</span>`;
+      }
+    }
+
+    function calcMorale() {
+      const baseEl = document.getElementById(`morale-base`);
+      const customEl = document.getElementById(`morale-custom`);
+      const targetEl = document.getElementById(`morale-target`);
+      const pctEl = document.getElementById(`morale-pct`);
+      const sumEl = document.getElementById(`morale-mod-sum`);
+      if (!baseEl || !customEl || !targetEl || !pctEl || !sumEl) return;
+
+      const base = parseInt(baseEl.value, 10) || 10;
+      let mod = parseInt(customEl.value, 10) || 0;
+      document.querySelectorAll(`#morale-mods input[type="checkbox"]:checked`).forEach(c => {
+        mod += parseInt(c.value, 10) || 0;
+      });
+
+      const target = Math.max(2, Math.min(20, base + mod));
+      // Approximate 2d10 <= target probability
+      let ways = 0;
+      for (let i = 1; i <= 10; i++) {
+        for (let j = 1; j <= 10; j++) {
+          if (i + j <= target) ways++;
+        }
+      }
+      targetEl.textContent = `${target}`;
+      pctEl.textContent = `${ways}% håller`;
+      pctEl.className = `tag ${ways >= 55 ? `tag-good` : ways >= 25 ? `tag-warn` : `tag-deadly`}`;
+      sumEl.textContent = `Mod: ${mod >= 0 ? `+` + mod : mod}`;
+
+      appState.moraleBase = baseEl.value;
+      appState.moraleCustom = parseInt(customEl.value, 10) || 0;
+      scheduleSave();
+    }
+
+    function rollMorale() {
+      const targetEl = document.getElementById(`morale-target`);
+      const out = document.getElementById(`morale-roll-out`);
+      if (!targetEl || !out) return;
+      const target = parseInt(targetEl.textContent, 10) || 10;
+      const r1 = Math.floor(Math.random() * 10) + 1;
+      const r2 = Math.floor(Math.random() * 10) + 1;
+      const sum = r1 + r2;
+      if (sum <= target) {
+        out.innerHTML = `2d10 = <strong>${sum}</strong> (&le; ${target}): <span class="tag tag-good">Håller stånd!</span>`;
+      } else {
+        out.innerHTML = `2d10 = <strong>${sum}</strong> (&gt; ${target}): <span class="tag tag-deadly">Flyr / Ger upp!</span>`;
+      }
+    }
+
+    function calcCoins() {
+      const ids = [`cp`, `sp`, `ep`, `gp`, `pp`];
+      const mult = { cp: 1, sp: 10, ep: 50, gp: 100, pp: 500 };
+      let totalCp = 0;
+      let totalCoins = 0;
+      const coinsObj = {};
+      ids.forEach(k => {
+        const el = document.getElementById(`coin-${k}`);
+        const val = el ? Math.max(0, parseInt(el.value, 10) || 0) : 0;
+        coinsObj[k] = val;
+        totalCp += val * mult[k];
+        totalCoins += val;
+      });
+      const outGp = document.getElementById(`coin-total-gp`);
+      const outCp = document.getElementById(`coin-total-cp`);
+      const outWt = document.getElementById(`coin-weight`);
+      if (outGp) outGp.textContent = `${(totalCp / 100).toFixed(2)} gp`;
+      if (outCp) outCp.textContent = `${totalCp.toLocaleString(`sv-SE`)} cp`;
+      if (outWt) outWt.textContent = `Vikt: ${(totalCoins / 50).toFixed(2)} lb (${totalCoins} mynt)`;
+
+      appState.coins = coinsObj;
+      scheduleSave();
+    }
+
+    function calcQuickConvert() {
+      const amtEl = document.getElementById(`conv-amount`);
+      const unitEl = document.getElementById(`conv-unit`);
+      const outEl = document.getElementById(`quick-conv-out`);
+      if (!amtEl || !unitEl || !outEl) return;
+      const amt = parseFloat(amtEl.value) || 0;
+      const mult = parseInt(unitEl.value, 10) || 100;
+      const cp = amt * mult;
+      const sp = (cp / 10).toLocaleString(`sv-SE`, { maximumFractionDigits: 2 });
+      const ep = (cp / 50).toLocaleString(`sv-SE`, { maximumFractionDigits: 2 });
+      const gp = (cp / 100).toLocaleString(`sv-SE`, { maximumFractionDigits: 2 });
+      const pp = (cp / 500).toLocaleString(`sv-SE`, { maximumFractionDigits: 2 });
+      outEl.textContent = `${cp.toLocaleString(`sv-SE`)} cp · ${sp} sp · ${ep} ep · ${gp} gp · ${pp} pp`;
+    }
+
+    function rollReaction() {
+      const stanceEl = document.getElementById(`react-stance`);
+      const chaEl = document.getElementById(`react-cha`);
+      const outEl = document.getElementById(`react-roll-out`);
+      if (!stanceEl || !chaEl || !outEl) return;
+      const stanceIdx = parseInt(stanceEl.value, 10) || 1;
+      const cha = parseInt(chaEl.value, 10) || 0;
+      const r = (Math.floor(Math.random() * 10) + 1) + (Math.floor(Math.random() * 10) + 1);
+      // In AD&D 2e, positive reaction adjustment lowers the roll toward Friendly
+      const adjRoll = Math.max(2, Math.min(20, r - cha));
+      const row = REACTION_DATA.find(d => {
+        if (d[0] === `≤ 2` && adjRoll <= 2) return true;
+        if (d[0] === `20+` && adjRoll >= 20) return true;
+        return parseInt(d[0], 10) === adjRoll;
+      }) || REACTION_DATA[9];
+      const result = row[stanceIdx + 1];
+      outEl.innerHTML = `2d10 = <strong>${r}</strong> (justerat: <strong>${adjRoll}</strong>) → <span class="tag tag-gold">${result}</span>`;
+    }
+
+    // ========= TABS, FILTERS & SEARCH =========
+    function switchTab(tabId) {
+      document.querySelectorAll(`.tab-btn`).forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle(`is-active`, active);
+        btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+      });
+      document.querySelectorAll(`.tab-panel`).forEach(panel => {
+        panel.classList.toggle(`is-active`, panel.id === `tab-${tabId}`);
+      });
+      appState.activeTab = tabId;
+      scheduleSave();
+    }
+
+    function toggleCalculators() {
+      const grid = document.getElementById(`calc-grid`);
+      const btn = document.getElementById(`toggle-calcs-btn`);
+      if (!grid || !btn) return;
+      const collapsed = grid.classList.toggle(`is-collapsed`);
+      btn.textContent = collapsed ? `Visa kalkylatorer` : `Dölj kalkylatorer`;
+      appState.calcsVisible = !collapsed;
+      scheduleSave();
+    }
+
+    function setEconFilter(cat) {
+      appState.econFilter = cat;
+      document.querySelectorAll(`#econ-filters .filter-pill`).forEach(btn => {
+        btn.classList.toggle(`is-active`, btn.dataset.cat === cat);
+      });
+      applyFiltersAndSearch();
+      scheduleSave();
+    }
+
+    function handleGlobalSearch(query) {
+      appState.searchQuery = query;
+      applyFiltersAndSearch();
+      scheduleSave();
+    }
+
+    function clearGlobalSearch() {
+      const inp = document.getElementById(`global-search`);
+      if (inp) inp.value = ``;
+      appState.searchQuery = ``;
+      applyFiltersAndSearch();
+      scheduleSave();
+    }
+
+    function applyFiltersAndSearch() {
+      const q = (appState.searchQuery || ``).trim().toLowerCase();
+      const counts = { combat: 0, movement: 0, turning: 0, saves: 0, economy: 0, environment: 0 };
+      let totalMatches = 0;
+
+      document.querySelectorAll(`table.searchable-table`).forEach(tbl => {
+        const tab = tbl.dataset.tab;
+        const rows = tbl.querySelectorAll(`tbody tr`);
+        rows.forEach(row => {
+          const isEcon = tbl.id === `econ-table`;
+          const catMatch = !isEcon || appState.econFilter === `all` || row.dataset.cat === appState.econFilter;
+          const textMatch = !q || row.textContent.toLowerCase().includes(q);
+          const show = catMatch && textMatch;
+          row.classList.toggle(`is-hidden`, !show);
+          if (show && q && tab && counts[tab] !== undefined) {
+            counts[tab]++;
+            totalMatches++;
+          }
+        });
+      });
+
+      // Also check visible economy rows count
+      const econRows = document.querySelectorAll(`#econ-tbody tr:not(.is-hidden)`);
+      const econCountEl = document.getElementById(`econ-count`);
+      const econEmptyEl = document.getElementById(`econ-empty`);
+      if (econCountEl) econCountEl.textContent = `${econRows.length} poster`;
+      if (econEmptyEl) econEmptyEl.style.display = econRows.length === 0 ? `block` : `none`;
+
+      // Update badges on tabs
+      Object.keys(counts).forEach(k => {
+        const b = document.getElementById(`badge-${k}`);
+        if (!b) return;
+        if (q && counts[k] > 0) {
+          b.textContent = `${counts[k]}`;
+          b.classList.add(`has-matches`);
+        } else {
+          b.textContent = ``;
+          b.classList.remove(`has-matches`);
+        }
+      });
+
+      const countLbl = document.getElementById(`search-count`);
+      const banner = document.getElementById(`search-banner`);
+      const bannerTxt = document.getElementById(`search-banner-text`);
+      if (q) {
+        if (countLbl) countLbl.textContent = `${totalMatches} träffar`;
+        if (banner && bannerTxt) {
+          banner.classList.add(`is-visible`);
+          bannerTxt.textContent = `Sökfilter aktivt för "${appState.searchQuery}" — ${totalMatches} matchande rader markerade per flik.`;
+        }
+      } else {
+        if (countLbl) countLbl.textContent = ``;
+        if (banner) banner.classList.remove(`is-visible`);
+      }
+    }
+
+    // ========= SHOPPING CART / RECEIPT =========
+    function addToCart(idx) {
+      const item = ECON_DATA[idx];
+      if (!item) return;
+      const existing = appState.cart.find(c => c.idx === idx);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        appState.cart.push({ idx: idx, name: item[2], cp: item[3], weight: item[4], qty: 1 });
+      }
+      renderCart();
+      scheduleSave();
+    }
+
+    function changeCartQty(idx, delta) {
+      const item = appState.cart.find(c => c.idx === idx);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        appState.cart = appState.cart.filter(c => c.idx !== idx);
+      }
+      renderCart();
+      scheduleSave();
+    }
+
+    function clearCart() {
+      appState.cart = [];
+      renderCart();
+      scheduleSave();
+    }
+
+    function renderCart() {
+      const list = document.getElementById(`cart-list`);
+      const countEl = document.getElementById(`cart-count`);
+      const gpEl = document.getElementById(`cart-total-gp`);
+      const cpEl = document.getElementById(`cart-total-cp`);
+      const wtEl = document.getElementById(`cart-total-weight`);
+      if (!list || !countEl || !gpEl || !cpEl || !wtEl) return;
+
+      let totalQty = 0;
+      let totalCp = 0;
+      let totalWt = 0;
+      appState.cart.forEach(c => {
+        totalQty += c.qty;
+        totalCp += c.cp * c.qty;
+        totalWt += c.weight * c.qty;
+      });
+
+      countEl.textContent = `${totalQty} st`;
+      gpEl.textContent = `${(totalCp / 100).toFixed(2)} gp`;
+      cpEl.textContent = `${totalCp.toLocaleString(`sv-SE`)} cp (${(totalCp / 10).toFixed(1)} sp)`;
+      wtEl.textContent = `Vikt: ${totalWt.toFixed(1)} lb`;
+
+      if (appState.cart.length === 0) {
+        list.innerHTML = `<div class="kpi-sub">Inga varor tillagda än. Klicka <strong>+</strong> på valfri rad i katalogen.</div>`;
+        return;
+      }
+
+      list.innerHTML = appState.cart.map(c => `
+        <div class="cart-item">
+          <div>
+            <div><strong>${c.name}</strong></div>
+            <div class="kpi-sub">${c.qty} &times; ${c.cp.toLocaleString(`sv-SE`)} cp = ${(c.cp * c.qty).toLocaleString(`sv-SE`)} cp</div>
+          </div>
+          <div class="chip-wrap">
+            <button type="button" class="mini-btn btn-ghost" onclick="changeCartQty(${c.idx}, -1)" aria-label="Minska antal">-</button>
+            <button type="button" class="mini-btn btn-ghost" onclick="changeCartQty(${c.idx}, 1)" aria-label="Öka antal">+</button>
+          </div>
+        </div>
+      `).join(``);
+    }
+
+    function exportCartCsv() {
+      const rows = [`Vara,Antal,Pris_cp,Totalt_cp,Vikt_lb`];
+      appState.cart.forEach(c => {
+        rows.push(`"${c.name.replace(/"/g, `""`)}",${c.qty},${c.cp},${c.cp * c.qty},${(c.weight * c.qty).toFixed(2)}`);
+      });
+      const csv = rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `torrak-kvitto.csv`
+        });
+      }
+    }
+
+    // ========= INIT & PERSISTENCE =========
+    async function initApp() {
+      renderTurningTable();
+      renderPoisonTable();
+      renderCharSaves();
+      renderItemSaves();
+      renderReactionTable();
+      renderEconomyTable();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+          }
+        } catch (e) { /* use default state */ }
+      }
+
+      // Restore UI from appState
+      const thacoEl = document.getElementById(`thaco-val`);
+      const acEl = document.getElementById(`target-ac`);
+      const armEl = document.getElementById(`armor-type-mod`);
+      const morBase = document.getElementById(`morale-base`);
+      const morCust = document.getElementById(`morale-custom`);
+      const searchEl = document.getElementById(`global-search`);
+
+      if (thacoEl) thacoEl.value = appState.thaco;
+      if (acEl) acEl.value = appState.targetAc;
+      if (armEl) armEl.value = appState.armorMod;
+      if (morBase) morBase.value = appState.moraleBase;
+      if (morCust) morCust.value = appState.moraleCustom;
+      if (searchEl) searchEl.value = appState.searchQuery || ``;
+
+      if (appState.coins) {
+        [`cp`, `sp`, `ep`, `gp`, `pp`].forEach(k => {
+          const el = document.getElementById(`coin-${k}`);
+          if (el && appState.coins[k] !== undefined) el.value = appState.coins[k];
+        });
+      }
+
+      if (appState.calcsVisible === false) {
+        const grid = document.getElementById(`calc-grid`);
+        const btn = document.getElementById(`toggle-calcs-btn`);
+        if (grid) grid.classList.add(`is-collapsed`);
+        if (btn) btn.textContent = `Visa kalkylatorer`;
+      }
+
+      renderTurningTable();
+      renderCart();
+      calcThac0();
+      calcMorale();
+      calcCoins();
+      calcQuickConvert();
+      switchTab(appState.activeTab || `combat`);
+      setEconFilter(appState.econFilter || `all`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

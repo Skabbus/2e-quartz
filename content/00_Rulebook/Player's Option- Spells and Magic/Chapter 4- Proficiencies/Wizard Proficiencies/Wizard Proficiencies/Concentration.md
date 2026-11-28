@@ -7,6 +7,7 @@ class_group: Wizard
 ability:
   - Wisdom
 check_modifier: -2
+nwp_cost: "2"
 ---
 
 **Concentration**:

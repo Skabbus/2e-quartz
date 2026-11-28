@@ -8,6 +8,7 @@ class_group:
   - Warrior
 ability: NA
 check_modifier:
+nwp_cost: "2"
 ---
 
 **Blind-fighting**

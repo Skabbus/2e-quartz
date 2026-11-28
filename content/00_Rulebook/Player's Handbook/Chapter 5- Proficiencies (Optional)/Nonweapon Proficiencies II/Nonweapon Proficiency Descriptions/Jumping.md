@@ -7,6 +7,7 @@ class_group:
   - Rogue
 ability: Strength
 check_modifier: 0
+nwp_cost: "1"
 ---
 
 **Jumping**

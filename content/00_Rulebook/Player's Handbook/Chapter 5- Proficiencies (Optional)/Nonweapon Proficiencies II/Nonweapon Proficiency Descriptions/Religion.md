@@ -8,6 +8,7 @@ class_group:
   - Wizard
 ability: Wisdom
 check_modifier: 0
+nwp_cost: "1"
 ---
 
 **Religion**

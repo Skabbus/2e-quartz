@@ -7,6 +7,7 @@ class_group:
   - General
 ability: Wisdom
 check_modifier: -2
+nwp_cost: "2"
 ---
 
 **Riding, Airborne**

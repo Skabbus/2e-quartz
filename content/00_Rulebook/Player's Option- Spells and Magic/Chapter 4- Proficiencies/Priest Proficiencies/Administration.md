@@ -7,6 +7,7 @@ class_group: Priest
 ability:
   - Intelligence
 check_modifier: 1
+nwp_cost: "1"
 ---
 **Administration**
 

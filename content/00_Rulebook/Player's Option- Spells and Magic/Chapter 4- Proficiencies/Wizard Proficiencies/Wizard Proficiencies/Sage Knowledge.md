@@ -7,6 +7,7 @@ class_group:
   - Wizard
   - Priest
 duplicate: false
+nwp_cost: "2"
 ---
 
 **Sage Knowledge**

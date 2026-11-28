@@ -10,6 +10,7 @@ duplicate: false
 ability:
   - Wisdom
 check_modifier: -2
+nwp_cost: "1"
 ---
 
 **Omen Reading**

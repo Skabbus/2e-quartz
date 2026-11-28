@@ -6,6 +6,7 @@ type:
 class_group:
   - Warrior
 ability: NA
+nwp_cost: "1"
 ---
 
 **Mountaineering**

@@ -58,27 +58,27 @@
 	};
 	const DEXTERITY_DATA = {
 	"Dexterity": [
-	    { score: "1", missileAttackAdj: -6, defensiveAdj: 5 },
-	    { score: "2", missileAttackAdj: -4, defensiveAdj: 5 },
-	    { score: "3", missileAttackAdj: -3, defensiveAdj: 4 },
-	    { score: "4", missileAttackAdj: -2, defensiveAdj: 3 },
-	    { score: "5", missileAttackAdj: -1, defensiveAdj: 2 },
-	    { score: "6", missileAttackAdj: 0, defensiveAdj: 1 },
-	    { score: "7", missileAttackAdj: 0, defensiveAdj: 0 },
-	    { score: "8", missileAttackAdj: 0, defensiveAdj: 0 },
-	    { score: "9", missileAttackAdj: 0, defensiveAdj: 0 },
-	    { score: "10-14", missileAttackAdj: 0, defensiveAdj: 0 },
-	    { score: "15", missileAttackAdj: 0, defensiveAdj: -1 },
-	    { score: "16", missileAttackAdj: 1, defensiveAdj: -2 },
-	    { score: "17", missileAttackAdj: 2, defensiveAdj: -3 },
-	    { score: "18", missileAttackAdj: 2, defensiveAdj: -4 },
-	    { score: "19", missileAttackAdj: 3, defensiveAdj: -4 },
-	    { score: "20", missileAttackAdj: 3, defensiveAdj: -4 },
-	    { score: "21", missileAttackAdj: 4, defensiveAdj: -5 },
-	    { score: "22", missileAttackAdj: 4, defensiveAdj: -5 },
-	    { score: "23", missileAttackAdj: 4, defensiveAdj: -5 },
-	    { score: "24", missileAttackAdj: 5, defensiveAdj: -6 },
-	    { score: "25", missileAttackAdj: 5, defensiveAdj: -6 }
+	    { score: "1", reactionAdj: -6, missileAttackAdj: -6, defensiveAdj: -5 },
+	    { score: "2", reactionAdj: -4, missileAttackAdj: -4, defensiveAdj: -5 },
+	    { score: "3", reactionAdj: -3, missileAttackAdj: -3, defensiveAdj: -4 },
+	    { score: "4", reactionAdj: -2, missileAttackAdj: -2, defensiveAdj: -3 },
+	    { score: "5", reactionAdj: -1, missileAttackAdj: -1, defensiveAdj: -2 },
+	    { score: "6", reactionAdj: 0, missileAttackAdj: 0, defensiveAdj: -1 },
+	    { score: "7", reactionAdj: 0, missileAttackAdj: 0, defensiveAdj: 0 },
+	    { score: "8", reactionAdj: 0, missileAttackAdj: 0, defensiveAdj: 0 },
+	    { score: "9", reactionAdj: 0, missileAttackAdj: 0, defensiveAdj: 0 },
+	    { score: "10-14", reactionAdj: 0, missileAttackAdj: 0, defensiveAdj: 0 },
+	    { score: "15", reactionAdj: 0, missileAttackAdj: 0, defensiveAdj: 1 },
+	    { score: "16", reactionAdj: 1, missileAttackAdj: 1, defensiveAdj: 2 },
+	    { score: "17", reactionAdj: 2, missileAttackAdj: 2, defensiveAdj: 3 },
+	    { score: "18", reactionAdj: 2, missileAttackAdj: 2, defensiveAdj: 4 },
+	    { score: "19", reactionAdj: 3, missileAttackAdj: 3, defensiveAdj: 4 },
+	    { score: "20", reactionAdj: 3, missileAttackAdj: 3, defensiveAdj: 4 },
+	    { score: "21", reactionAdj: 4, missileAttackAdj: 4, defensiveAdj: 5 },
+	    { score: "22", reactionAdj: 4, missileAttackAdj: 4, defensiveAdj: 5 },
+	    { score: "23", reactionAdj: 4, missileAttackAdj: 4, defensiveAdj: 5 },
+	    { score: "24", reactionAdj: 5, missileAttackAdj: 5, defensiveAdj: 6 },
+	    { score: "25", reactionAdj: 5, missileAttackAdj: 5, defensiveAdj: 6 }
 	]
 	};
 	const INTELLIGENCE_DATA = {
@@ -261,24 +261,24 @@ const PROGRESSION_DATA = {
 	"Rogue": [
 		{ level: 1, hitDice: "1", hitDiceType: "d8", attackBonus: 0 },
 		{ level: 2, hitDice: "2", hitDiceType: "d8", attackBonus: 0 },
-		{ level: 3, hitDice: "3", hitDiceType: "d8", attackBonus: 1 },
-		{ level: 4, hitDice: "4", hitDiceType: "d8", attackBonus: 1 },
+		{ level: 3, hitDice: "3", hitDiceType: "d8", attackBonus: 0 },
+		{ level: 4, hitDice: "4", hitDiceType: "d8", attackBonus: 2 },
 		{ level: 5, hitDice: "5", hitDiceType: "d8", attackBonus: 2 },
 		{ level: 6, hitDice: "6", hitDiceType: "d8", attackBonus: 2 },
-		{ level: 7, hitDice: "7", hitDiceType: "d8", attackBonus: 3 },
-		{ level: 8, hitDice: "8", hitDiceType: "d8", attackBonus: 3 },
+		{ level: 7, hitDice: "7", hitDiceType: "d8", attackBonus: 4 },
+		{ level: 8, hitDice: "8", hitDiceType: "d8", attackBonus: 4 },
 		{ level: 9, hitDice: "9", hitDiceType: "d8", attackBonus: 4 },
-		{ level: 10, hitDice: "10", hitDiceType: "d8", attackBonus: 4 },
-		{ level: 11, hitDice: "10+2", hitDiceType: "d8", attackBonus: 5 },
-		{ level: 12, hitDice: "10+4", hitDiceType: "d8", attackBonus: 5 },
-		{ level: 13, hitDice: "10+6", hitDiceType: "d8", attackBonus: 6 },
-		{ level: 14, hitDice: "10+8", hitDiceType: "d8", attackBonus: 6 },
-		{ level: 15, hitDice: "10+10", hitDiceType: "d8", attackBonus: 7 },
-		{ level: 16, hitDice: "10+12", hitDiceType: "d8", attackBonus: 7 },
-		{ level: 17, hitDice: "10+14", hitDiceType: "d8", attackBonus: 8 },
-		{ level: 18, hitDice: "10+16", hitDiceType: "d8", attackBonus: 8 },
-		{ level: 19, hitDice: "10+18", hitDiceType: "d8", attackBonus: 9 },
-		{ level: 20, hitDice: "10+20", hitDiceType: "d8", attackBonus: 9 }
+		{ level: 10, hitDice: "10", hitDiceType: "d8", attackBonus: 6 },
+		{ level: 11, hitDice: "10+2", hitDiceType: "d8", attackBonus: 6 },
+		{ level: 12, hitDice: "10+4", hitDiceType: "d8", attackBonus: 6 },
+		{ level: 13, hitDice: "10+6", hitDiceType: "d8", attackBonus: 8 },
+		{ level: 14, hitDice: "10+8", hitDiceType: "d8", attackBonus: 8 },
+		{ level: 15, hitDice: "10+10", hitDiceType: "d8", attackBonus: 8 },
+		{ level: 16, hitDice: "10+12", hitDiceType: "d8", attackBonus: 10 },
+		{ level: 17, hitDice: "10+14", hitDiceType: "d8", attackBonus: 10 },
+		{ level: 18, hitDice: "10+16", hitDiceType: "d8", attackBonus: 10 },
+		{ level: 19, hitDice: "10+18", hitDiceType: "d8", attackBonus: 12 },
+		{ level: 20, hitDice: "10+20", hitDiceType: "d8", attackBonus: 12 }
 	],
 	"Warrior": [
 		{ level: 1, hitDice: "1", hitDiceType: "d10", attacksPerRound: "1", attackBonus: 0 },
@@ -325,6 +325,79 @@ const PROGRESSION_DATA = {
 		{ level: 20, hitDice: "10+10", hitDiceType: "d6", attackBonus: 6 }
 	]
 };
+// PHB Table 7 / Koibu 2.n: Pre-adjustment racial ability min/max limits (applied BEFORE aging & racial adjustments)
+const RACIAL_ABILITY_LIMITS = {
+	"Human": {
+		Strength: [3, 18], Dexterity: [3, 18], Constitution: [3, 18],
+		Intelligence: [3, 18], Wisdom: [3, 18], Charisma: [3, 18], Pcp: [3, 18]
+	},
+	"Dwarf": {
+		Strength: [8, 18], Dexterity: [3, 17], Constitution: [11, 18],
+		Intelligence: [3, 18], Wisdom: [3, 18], Charisma: [3, 17], Pcp: [3, 18]
+	},
+	"Elf": {
+		Strength: [3, 18], Dexterity: [6, 18], Constitution: [7, 18],
+		Intelligence: [8, 18], Wisdom: [3, 18], Charisma: [8, 18], Pcp: [3, 18]
+	},
+	"Gnome": {
+		Strength: [6, 18], Dexterity: [3, 18], Constitution: [8, 18],
+		Intelligence: [6, 18], Wisdom: [3, 18], Charisma: [3, 18], Pcp: [3, 18]
+	},
+	"Half-elf": {
+		Strength: [3, 18], Dexterity: [6, 18], Constitution: [6, 18],
+		Intelligence: [4, 18], Wisdom: [3, 18], Charisma: [3, 18], Pcp: [3, 18]
+	},
+	"Halfling": {
+		Strength: [7, 18], Dexterity: [7, 18], Constitution: [10, 18],
+		Intelligence: [6, 18], Wisdom: [3, 17], Charisma: [3, 18], Pcp: [3, 18]
+	}
+};
+
+// PHB Table 8: Racial ability score adjustments (applied AFTER limits & aging; may reach 19 or 2, except STR <= 18/00)
+const RACIAL_ABILITY_ADJ = {
+	"Human": {},
+	"Dwarf": { Constitution: 1, Charisma: -1 },
+	"Elf": { Dexterity: 1, Constitution: -1 },
+	"Gnome": { Intelligence: 1, Wisdom: -1 },
+	"Half-elf": {},
+	"Halfling": { Dexterity: 1, Strength: -1 }
+};
+
+// PHB Table 9: Constitution saving throw bonus for Dwarf (rod/spell/poison), Halfling (rod/spell/poison), Gnome (rod/spell)
+const RACIAL_CON_SAVE_BONUS = [
+	{ min: 4,  max: 6,  bonus: 1 },
+	{ min: 7,  max: 10, bonus: 2 },
+	{ min: 11, max: 13, bonus: 3 },
+	{ min: 14, max: 17, bonus: 4 },
+	{ min: 18, max: 20, bonus: 5 }
+];
+
+// DMG Table 7 / Koibu 2.n: Racial class & level limits (Infinity = unlimited, 0 = class not allowed; Gnome Wizard = Illusionist only)
+const RACIAL_LEVEL_LIMITS = {
+	"Human":    { Fighter: Infinity, Paladin: Infinity, Ranger: Infinity, Cleric: Infinity, Druid: Infinity, Wizard: Infinity, Thief: Infinity, Bard: Infinity, Commoner: Infinity },
+	"Dwarf":    { Fighter: 15, Paladin: 0, Ranger: 0,  Cleric: 10, Druid: 0, Wizard: 0,  Thief: 12, Bard: 0,        Commoner: Infinity },
+	"Elf":      { Fighter: 12, Paladin: 0, Ranger: 15, Cleric: 12, Druid: 0, Wizard: 15, Thief: 12, Bard: 0,        Commoner: Infinity },
+	"Gnome":    { Fighter: 11, Paladin: 0, Ranger: 0,  Cleric: 9,  Druid: 0, Wizard: 15, Thief: 13, Bard: 0,        Commoner: Infinity },
+	"Half-elf": { Fighter: 14, Paladin: 0, Ranger: 16, Cleric: 14, Druid: 9, Wizard: 12, Thief: 12, Bard: Infinity, Commoner: Infinity },
+	"Halfling": { Fighter: 9,  Paladin: 0, Ranger: 0,  Cleric: 8,  Druid: 0, Wizard: 0,  Thief: 15, Bard: 0,        Commoner: Infinity }
+};
+
+// PHB Table 61: Turning Undead (Paladins level 3+ turn as priests two levels lower; "T" = automatic turn, "D" = automatic destroy, "D*" = destroy + extra 2d4)
+const TURN_UNDEAD_TABLE = [
+	{ minLvl: 1,  maxLvl: 1,        label: "1",     targets: { Skeleton: "10", Zombie: "13", Ghoul: "16", Shadow: "19", Wight: "20", Ghast: "—",  Wraith: "—",  Mummy: "—",  Spectre: "—",  Vampire: "—",  Ghost: "—",  Lich: "—",  Special: "—"  } },
+	{ minLvl: 2,  maxLvl: 2,        label: "2",     targets: { Skeleton: "7",  Zombie: "10", Ghoul: "13", Shadow: "16", Wight: "19", Ghast: "20", Wraith: "—",  Mummy: "—",  Spectre: "—",  Vampire: "—",  Ghost: "—",  Lich: "—",  Special: "—"  } },
+	{ minLvl: 3,  maxLvl: 3,        label: "3",     targets: { Skeleton: "4",  Zombie: "7",  Ghoul: "10", Shadow: "13", Wight: "16", Ghast: "19", Wraith: "20", Mummy: "—",  Spectre: "—",  Vampire: "—",  Ghost: "—",  Lich: "—",  Special: "—"  } },
+	{ minLvl: 4,  maxLvl: 4,        label: "4",     targets: { Skeleton: "T",  Zombie: "4",  Ghoul: "7",  Shadow: "10", Wight: "13", Ghast: "16", Wraith: "19", Mummy: "20", Spectre: "—",  Vampire: "—",  Ghost: "—",  Lich: "—",  Special: "—"  } },
+	{ minLvl: 5,  maxLvl: 5,        label: "5",     targets: { Skeleton: "T",  Zombie: "T",  Ghoul: "4",  Shadow: "7",  Wight: "10", Ghast: "13", Wraith: "16", Mummy: "19", Spectre: "20", Vampire: "—",  Ghost: "—",  Lich: "—",  Special: "—"  } },
+	{ minLvl: 6,  maxLvl: 6,        label: "6",     targets: { Skeleton: "D",  Zombie: "T",  Ghoul: "T",  Shadow: "4",  Wight: "7",  Ghast: "10", Wraith: "13", Mummy: "16", Spectre: "19", Vampire: "20", Ghost: "—",  Lich: "—",  Special: "—"  } },
+	{ minLvl: 7,  maxLvl: 7,        label: "7",     targets: { Skeleton: "D",  Zombie: "D",  Ghoul: "T",  Shadow: "T",  Wight: "4",  Ghast: "7",  Wraith: "10", Mummy: "13", Spectre: "16", Vampire: "19", Ghost: "20", Lich: "—",  Special: "—"  } },
+	{ minLvl: 8,  maxLvl: 8,        label: "8",     targets: { Skeleton: "D*", Zombie: "D",  Ghoul: "D",  Shadow: "T",  Wight: "T",  Ghast: "4",  Wraith: "7",  Mummy: "10", Spectre: "13", Vampire: "16", Ghost: "19", Lich: "20", Special: "—"  } },
+	{ minLvl: 9,  maxLvl: 9,        label: "9",     targets: { Skeleton: "D*", Zombie: "D*", Ghoul: "D",  Shadow: "D",  Wight: "T",  Ghast: "T",  Wraith: "4",  Mummy: "7",  Spectre: "10", Vampire: "13", Ghost: "16", Lich: "19", Special: "20" } },
+	{ minLvl: 10, maxLvl: 11,       label: "10-11", targets: { Skeleton: "D*", Zombie: "D*", Ghoul: "D*", Shadow: "D",  Wight: "D",  Ghast: "T",  Wraith: "T",  Mummy: "4",  Spectre: "7",  Vampire: "10", Ghost: "13", Lich: "16", Special: "19" } },
+	{ minLvl: 12, maxLvl: 13,       label: "12-13", targets: { Skeleton: "D*", Zombie: "D*", Ghoul: "D*", Shadow: "D*", Wight: "D",  Ghast: "D",  Wraith: "T",  Mummy: "T",  Spectre: "4",  Vampire: "7",  Ghost: "10", Lich: "13", Special: "16" } },
+	{ minLvl: 14, maxLvl: Infinity, label: "14+",   targets: { Skeleton: "D*", Zombie: "D*", Ghoul: "D*", Shadow: "D*", Wight: "D*", Ghast: "D",  Wraith: "D",  Mummy: "T",  Spectre: "T",  Vampire: "4",  Ghost: "7",  Lich: "10", Special: "13" } }
+];
+
 module.exports = () => {
     return {
         PROGRESSION_DATA,
@@ -335,6 +408,11 @@ module.exports = () => {
 		INTELLIGENCE_DATA,
 		WISDOM_DATA,
 		CHARISMA_DATA,
-		PERCEPTION_DATA
+		PERCEPTION_DATA,
+		RACIAL_ABILITY_LIMITS,
+		RACIAL_ABILITY_ADJ,
+		RACIAL_CON_SAVE_BONUS,
+		RACIAL_LEVEL_LIMITS,
+		TURN_UNDEAD_TABLE
     };
 };

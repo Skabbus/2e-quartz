@@ -7,6 +7,7 @@ class_group:
   - General
 ability: Strength
 check_modifier: -2
+nwp_cost: "1"
 ---
 
 **Stonemasonry**

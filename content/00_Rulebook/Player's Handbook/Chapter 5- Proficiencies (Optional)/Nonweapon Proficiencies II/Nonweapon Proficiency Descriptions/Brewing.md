@@ -7,6 +7,7 @@ class_group:
   - General
 ability: Intelligence
 check_modifier: 0
+nwp_cost: "1"
 ---
 
 **Brewing**

@@ -15,17 +15,17 @@ Success means the druid locates enough herbs to produce one brew; failure means 
 
 **Some Common Herbs**Druids find these herbs especially useful in their magic. Others may be included, real or unique to your own campaign world.
 
-|  |  |
-| --- | --- |
-| Angelica root | Mustard seed |
-| Anise seed | Myrrh gum |
-| Cassia buds | Peppermint leaf |
-| Chamomile flowers | Poppy seeds |
-| Cloves | Sage leaf |
-| Damiana leaf | Sarsaparilla root |
-| Elder flowers | Thyme leaf |
-| Gentian root | Valerian root |
-| Marjoram leaf | Yerba mate leaf |
+|                   |                   |
+| ----------------- | ----------------- |
+| Angelica root     | Mustard seed      |
+| Anise seed        | Myrrh gum         |
+| Cassia buds       | Peppermint leaf   |
+| Chamomile flowers | Poppy seeds       |
+| Cloves            | Sage leaf         |
+| Damiana leaf      | Sarsaparilla root |
+| Elder flowers     | Thyme leaf        |
+| Gentian root      | Valerian root     |
+| Marjoram leaf     | Yerba mate leaf   |
 
 **Preserving Herbal Ingredients**Most herbs work best while fresh, but druids may wish to store some for future use rather than immediately turning them into brews. Preserving ingredients by drying, powdering, and packing the herbs takes six hours per set of ingredients (enough for one brew) and requires a successful herbalism check.
 

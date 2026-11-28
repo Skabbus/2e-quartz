@@ -8,6 +8,7 @@ class_group:
   - Rogue
 ability: Charisma
 check_modifier: 0
+nwp_cost: "1"
 ---
 
 **Local History**

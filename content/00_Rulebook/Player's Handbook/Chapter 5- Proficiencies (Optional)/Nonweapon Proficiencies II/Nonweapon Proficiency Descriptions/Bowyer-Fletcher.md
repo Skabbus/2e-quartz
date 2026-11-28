@@ -7,6 +7,7 @@ class_group:
   - Warrior
 ability: Dexterity
 check_modifier: -1
+nwp_cost: "1"
 ---
 
 **Bowyer/Fletcher** 

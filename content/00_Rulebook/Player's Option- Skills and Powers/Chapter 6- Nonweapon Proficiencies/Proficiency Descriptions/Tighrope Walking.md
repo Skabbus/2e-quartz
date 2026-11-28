@@ -7,6 +7,7 @@ class_group:
   - Rogue
 ability: Dexterity
 check_modifier: 0
+nwp_cost: "1"
 ---
 
 **Tightrope Walking:** The character with this proficiency can balance on ropes, wires, slender beams, and other narrow, perilous surfaces. A typical movement rate is 60 feet a round, though an upward angle will slow this. Ascents and descents of 45 degrees or more are not possible.

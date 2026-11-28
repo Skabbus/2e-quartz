@@ -11,6 +11,7 @@ source: https://regalgoblins.com/2erules/DMG/DD00556.htm
 | --- | --- | --- |
 | **Terrain** | **Encounter** | **Time of Day** |
 
+
 |  |  |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Type** | **Chance** | **7-10 a.m.** | **11 a.m.-  2 p.m.** | **3-6 p.m.** | **7-10 p.m.** | **11 p.m.-  2 a.m.** | **3-6 a.m.** |

@@ -6,7 +6,10 @@ type:
 class_group:
   - Rogue
 ability:
-  - NA
+  - Dexterity
+  - Strength
+nwp_cost: "1"
+check_modifier: 0
 ---
 
 **Throwing**

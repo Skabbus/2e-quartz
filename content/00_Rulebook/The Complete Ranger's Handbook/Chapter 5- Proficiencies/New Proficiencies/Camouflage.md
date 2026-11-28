@@ -9,6 +9,7 @@ class_group:
 ability:
   - Wisdom
 check_modifier: 0
+nwp_cost: "1"
 ---
 **Camouflage**
 

@@ -8,6 +8,7 @@ class_group:
   - Wizard
 ability: Dexterity
 check_modifier: -2
+nwp_cost: "2"
 ---
 
 **Gem Cutting**

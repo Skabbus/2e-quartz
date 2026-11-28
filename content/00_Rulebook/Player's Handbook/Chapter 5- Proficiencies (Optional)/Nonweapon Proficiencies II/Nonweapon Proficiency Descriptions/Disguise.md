@@ -7,6 +7,7 @@ class_group:
   - Rogue
 ability: Charisma
 check_modifier: -1
+nwp_cost: "1"
 ---
 
 **Disguise**

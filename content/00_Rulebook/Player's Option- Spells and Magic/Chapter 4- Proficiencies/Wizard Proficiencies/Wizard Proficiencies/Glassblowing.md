@@ -7,6 +7,7 @@ class_group: Wizard
 ability:
   - Dexterity
 check_modifier: 0
+nwp_cost: "1"
 ---
 
 **Glassblowing**

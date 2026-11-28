@@ -8,6 +8,7 @@ class_group:
   - Wizard
 ability: Intelligence
 check_modifier: 1
+nwp_cost: "1"
 ---
 
 **Reading/Writing** 

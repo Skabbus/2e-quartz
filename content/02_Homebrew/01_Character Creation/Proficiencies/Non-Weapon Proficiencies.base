@@ -12,11 +12,12 @@ views:
       - class_group
       - ability
       - check_modifier
+      - nwp_cost
     sort:
       - property: file.name
         direction: ASC
-      - property: class_group
-        direction: DESC
+      - property: nwp_cost
+        direction: ASC
     columnSize:
       note.check_modifier: 131
   - type: table

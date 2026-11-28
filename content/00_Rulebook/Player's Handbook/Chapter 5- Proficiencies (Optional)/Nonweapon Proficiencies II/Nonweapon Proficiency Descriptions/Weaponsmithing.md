@@ -8,6 +8,7 @@ class_group:
 ability:
   - Intelligence
 check_modifier: -3
+nwp_cost: "3"
 ---
 
 **Weaponsmithing**:

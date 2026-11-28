@@ -7,6 +7,7 @@ class_group:
   - Warrior
 ability: Constitution
 check_modifier: 0
+nwp_cost: "2"
 ---
 
 **Endurance**

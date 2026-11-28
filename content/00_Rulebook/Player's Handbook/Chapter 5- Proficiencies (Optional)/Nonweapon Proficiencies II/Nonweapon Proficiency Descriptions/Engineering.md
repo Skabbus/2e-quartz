@@ -9,6 +9,7 @@ class_group:
 duplicate: false
 ability: Intelligence
 check_modifier: -3
+nwp_cost: "2"
 ---
 
 **Engineering**

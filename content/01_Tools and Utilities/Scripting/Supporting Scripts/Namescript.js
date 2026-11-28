@@ -1,5 +1,5 @@
 const nameManHuman = //Manlig Human
-	["Patrack", "Emersen", "Tarik", "Rylon", "Ryden", "Korban", "Alecor", "Coren", "Culler", "Raman", "Asten", "Ascar", "Levir", "Eddin", "Olivar", "Tobin", "Liram", "Ruban", "Kiran", "Toman", "Reben", "Cerran", "Serion", "Jarad", "Deston", "Korb", "Seban", "Gurnar", "Morsh", "", "Felir", "Tavion", "Ronard", "Croll", "Gabrin", "Narmen", "Rass", "Dalran", "Garrat", "Kollion", "Jorgan", "Brack", "Arvin", "Decran", "Ando", "Corbus", "Arin", "Entan", "Melvan", "Brodin", "Braddock", "Abramo", "Ristoro", "David", "Emanuel", "Helmut", "Galerius", "Christian", "Luther", "Otto", "Florian", "Maso", "Nicolas", "Caius", "Albert", "Theodore", "Matteo", "Wilhard", "Arwin", "Richard", "Mesan", "Grerver", "Vebem", "Hidor", "Derval", "Creman", "Toldid", "Mebin", "Hegrer", "Ervor", "Redim", "Bevig", "Vesel", "Glef", "Redir", "Nidar", "Girden", "Beidum", "Karvan", "Sibar", "Gron", "Kavek", "Sehmad", "Hiban", "Silvec", "Girger", "Eirum", "Badeon", "Vathud", "Ehnud", "Stram", "Tharven", "Eryndor", "Malric", "Jorvan", "Velmir", "Tarnel", "Kestrel", "Orven", "Darian", "Zerik", "Halric", "Brennor", "Calven", "Sorell", "Varek", "Nerion", "Draven", "Elric", "Torven", "Maelor", "Ravik", "Fenric", "Lorant", "Kaedin", "Zadric", "Orren", "Thamir", "Vandor", "Ebran", "Garethor", "Thamric", "Velgor", "Rendak", "Sarnel", "Korrin", "Edran", "Varnic", "Lorik", "Jareth", "Bramor", "Tavrek", "Zorvan", "Kelric", "Dranor", "Mavrik", "Torlan", "Eryndel", "Gorvan", "Serdan", "Nivar", "Keldan", "Ravion", "Thorinel", "Zevran", "Malven", "Orimar", "Drelan", "Karnor", "Veldric", "Orrik", "Zarion", "Thalric", "Karnel", "Edrik", "Vandrel", "Morlan", "Raveth", "Torvik", "Garrion", "Selric", "Brenak", "Jorik", "Darnel", "Kelvon", "Zarik", "Thamirion", "Lorven", "Varik", "Drelik", "Orran", "Malricus", "Keldor", "Fenrik", "Zevrik", "Arveth", "Branor", "Sorvik", "Nerak", "Velric", "Alven", "Torric", "Jasper", "Marek", "Silas", "Eron", "Valen", "Cedric", "Nilo", "Taren", "Isak", "Lior", "Felix", "Rurik", "Jonas", "Kael", "Simon", "Thoren", "Elias", "Riven", "Mathis", "Oren", "Sander", "Tavian", "Lukas", "Aurel", "Neron", "Henrik", "Casian", "Renar", "Tobric", "Elian", "Marken", "Davric", "Soren", "Laziel", "Henric", "Jovan", "Tarnic", "Eliasor", "Branik", "Nestor", "Kilian", "Rasmus", "Valtor", "Oskarion", "Levon", "Marius", "Torben", "Alaric", "Jorren", "Sebric", "Lioran", "Gideon", "Timon", "Rafael", "Korin", "Davinor", "Eldric","Alrik", "Torian", "Vemund", "Elvar", "Jorlan", "Kestan", "Darnor", "Silmar", "Halven", "Roderik",
+	["Patrack", "Emersen", "Tarik", "Rylon", "Ryden", "Korban", "Alecor", "Coren", "Culler", "Raman", "Asten", "Ascar", "Levir", "Eddin", "Olivar", "Tobin", "Liram", "Ruban", "Kiran", "Toman", "Reben", "Cerran", "Serion", "Jarad", "Deston", "Korb", "Seban", "Gurnar", "Morsh", "Felir", "Tavion", "Ronard", "Croll", "Gabrin", "Narmen", "Rass", "Dalran", "Garrat", "Kollion", "Jorgan", "Brack", "Arvin", "Decran", "Ando", "Corbus", "Arin", "Entan", "Melvan", "Brodin", "Braddock", "Abramo", "Ristoro", "David", "Emanuel", "Helmut", "Galerius", "Christian", "Luther", "Otto", "Florian", "Maso", "Nicolas", "Caius", "Albert", "Theodore", "Matteo", "Wilhard", "Arwin", "Richard", "Mesan", "Grerver", "Vebem", "Hidor", "Derval", "Creman", "Toldid", "Mebin", "Hegrer", "Ervor", "Redim", "Bevig", "Vesel", "Glef", "Redir", "Nidar", "Girden", "Beidum", "Karvan", "Sibar", "Gron", "Kavek", "Sehmad", "Hiban", "Silvec", "Girger", "Eirum", "Badeon", "Vathud", "Ehnud", "Stram", "Tharven", "Eryndor", "Malric", "Jorvan", "Velmir", "Tarnel", "Kestrel", "Orven", "Darian", "Zerik", "Halric", "Brennor", "Calven", "Sorell", "Varek", "Nerion", "Draven", "Elric", "Torven", "Maelor", "Ravik", "Fenric", "Lorant", "Kaedin", "Zadric", "Orren", "Thamir", "Vandor", "Ebran", "Garethor", "Thamric", "Velgor", "Rendak", "Sarnel", "Korrin", "Edran", "Varnic", "Lorik", "Jareth", "Bramor", "Tavrek", "Zorvan", "Kelric", "Dranor", "Mavrik", "Torlan", "Eryndel", "Gorvan", "Serdan", "Nivar", "Keldan", "Ravion", "Thorinel", "Zevran", "Malven", "Orimar", "Drelan", "Karnor", "Veldric", "Orrik", "Zarion", "Thalric", "Karnel", "Edrik", "Vandrel", "Morlan", "Raveth", "Torvik", "Garrion", "Selric", "Brenak", "Jorik", "Darnel", "Kelvon", "Zarik", "Thamirion", "Lorven", "Varik", "Drelik", "Orran", "Malricus", "Keldor", "Fenrik", "Zevrik", "Arveth", "Branor", "Sorvik", "Nerak", "Velric", "Alven", "Torric", "Jasper", "Marek", "Silas", "Eron", "Valen", "Cedric", "Nilo", "Taren", "Isak", "Lior", "Felix", "Rurik", "Jonas", "Kael", "Simon", "Thoren", "Elias", "Riven", "Mathis", "Oren", "Sander", "Tavian", "Lukas", "Aurel", "Neron", "Henrik", "Casian", "Renar", "Tobric", "Elian", "Marken", "Davric", "Soren", "Laziel", "Henric", "Jovan", "Tarnic", "Eliasor", "Branik", "Nestor", "Kilian", "Rasmus", "Valtor", "Oskarion", "Levon", "Marius", "Torben", "Alaric", "Jorren", "Sebric", "Lioran", "Gideon", "Timon", "Rafael", "Korin", "Davinor", "Eldric","Alrik", "Torian", "Vemund", "Elvar", "Jorlan", "Kestan", "Darnor", "Silmar", "Halven", "Roderik",
 	"Tarnor", "Ebranor", "Cedan", "Malrik", "Orvenar", "Fenrikar", "Lorien", "Kaelric", "Zorik", "Thamiror",
 	"Vandrik", "Edranor", "Garrik", "Selven", "Brenar", "Jorven", "Darnik", "Kelmar", "Zarikar", "Thamiron",
 	"Lorikson", "Varun", "Drelor", "Orrikson", "Malvenar", "Keldrik", "Fenlor", "Zevrik", "Arvenor", "Branrik",
@@ -659,30 +659,31 @@ function getSurname(race) {
   
   return pool[Math.floor(Math.random() * pool.length)];
 }
+// Aligned with PHB Table 10 height/weight formulas in 2e_NPC_Generator_v6.md (cm & kg)
 const RACE_RANGES = {
     "Human": {
-        Man: { h: [160, 190], w: [75, 125] },
-        Kvinna: { h: [155, 185], w: [60, 105] }
+        Man: { h: [157, 203], w: [66, 91] },
+        Kvinna: { h: [155, 201], w: [48, 73] }
     },
     "Dwarf": {
-        Man: { h: [135, 155], w: [85, 110] },
-        Kvinna: { h: [130, 150], w: [75, 100] }
+        Man: { h: [112, 135], w: [61, 77] },
+        Kvinna: { h: [107, 130], w: [49, 66] }
     },
     "Elf": {
-        Man: { h: [170, 190], w: [55, 75] },
-        Kvinna: { h: [160, 180], w: [45, 65] }
+        Man: { h: [142, 165], w: [42, 54] },
+        Kvinna: { h: [130, 152], w: [33, 45] }
     },
     "Half-elf": {
-        Man: { h: [165, 190], w: [70, 95] },
-        Kvinna: { h: [160, 185], w: [55, 80] }
+        Man: { h: [157, 183], w: [51, 66] },
+        Kvinna: { h: [152, 178], w: [40, 55] }
     },
     "Halfling": {
-        Man: { h: [100, 115], w: [35, 45] },
-        Kvinna: { h: [95, 110], w: [32, 42] }
+        Man: { h: [86, 122], w: [26, 33] },
+        Kvinna: { h: [81, 117], w: [24, 31] }
     },
     "Gnome": {
-        Man: { h: [115, 125], w: [45, 55] },
-        Kvinna: { h: [110, 120], w: [42, 52] }
+        Man: { h: [99, 112], w: [35, 42] },
+        Kvinna: { h: [94, 107], w: [33, 40] }
     }
 };
 function pickNickname(
@@ -701,7 +702,8 @@ function pickNickname(
 	  const pickNick = arr => arr[Math.floor(Math.random() * arr.length)];
 	
 	  // Grammatikjustering (maskulinum -e, femininum -a)
-	  const isFemale = gender.toLowerCase() === "kvinna";
+	  const genderLower = String(gender || "").toLowerCase();
+	  const isFemale = genderLower === "kvinna" || genderLower === "woman";
 	  const adjEnd = isFemale ? "a" : "e";
 	
 	  const candidates = [];
@@ -816,7 +818,7 @@ function pickNickname(
 	      ? ["skägg", "skägg", "praktskägg", "haka", "fläta"] 
 	      : ["skägg", "skägg", "haka", "borst"];
 	    
-	    candidates.push({ style: "compound", text: `${chosenAdj}${pick(beardSynonyms)}`, weight: 2 });
+	    candidates.push({ style: "compound", text: `${chosenAdj}${pickNick(beardSynonyms)}`, weight: 2 });
 	  }
 	
 	  // Huvudets hår
@@ -837,6 +839,8 @@ function pickNickname(
 	    Thief: ["Skugg", "Kvick", "Tjuv", "Smyg", "Natt", "Slank", "Slink", "Göm", "Tricks", "Skumm", "Tyst", "Dolk", "Lås", "Klink", "Snylt", "Fick", "Nål", "Gift", "Krok", "Sned", "Rök", "List", "Räv", "Slinger", "Väss", "Svinninge", "Rån", "Gata"],
 	    
 	    Bard: ["Sång", "Rim", "Harpe", "Flöjt", "Vers", "Trubad", "Ton", "Lyra", "Klang", "Trall", "Kvað", "Strid", "Silver", "Gyllene", "Tung", "Skratta", "Saga", "Skrytmåns", "Troll", "Charm", "Snack", "Sammets", "Mask", "Skämt", "Dans", "Gök", "Pajas"],
+	    
+	    Wizard: ["Run", "Gnist", "Troll", "Blixt", "Stjärn", "Mån", "Eter", "Rök", "Glöd", "Låga", "Skrift", "Bok", "Lärd", "Formel", "Stav", "Kristall", "Ask", "Skugg", "Kraft", "Vind", "Dim", "Frost", "Spegel", "Töcken", "Sejd", "Svavel"],
 	    
 	    Commoner: ["Slit", "Möck", "Slö", "Bonde", "Plog", "Hö", "Kåls", "Lagg", "Trä", "Sko", "Smed", "Mjölk", "Gröt", "Lort", "Sill", "Sopp", "Bröd", "Öl", "Fläsk", "Rot", "Skorv", "Snopp", "Trög", "Damm", "Late", "Babbel", "Gnet"]
 	};
@@ -1044,7 +1048,8 @@ module.exports = () => {
 		nameWomanHalfling,
 		getSurname,
 		pickNickname,
-		applyNickname
+		applyNickname,
+		RACE_RANGES
     };
 };
 

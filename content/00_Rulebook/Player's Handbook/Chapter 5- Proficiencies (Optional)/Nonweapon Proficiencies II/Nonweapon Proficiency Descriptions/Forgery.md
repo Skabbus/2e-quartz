@@ -8,6 +8,7 @@ class_group:
 ability: Dexterity
 check_modifier: -1
 disabled: false
+nwp_cost: "1"
 ---
 
 **Forgery**

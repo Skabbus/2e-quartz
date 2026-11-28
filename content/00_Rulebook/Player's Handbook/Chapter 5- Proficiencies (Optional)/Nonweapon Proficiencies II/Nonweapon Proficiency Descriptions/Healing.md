@@ -7,6 +7,7 @@ class_group:
   - Priest
 ability: Wisdom
 check_modifier: -2
+nwp_cost: "2"
 ---
 
 **Healing**

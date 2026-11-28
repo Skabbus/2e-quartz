@@ -10,6 +10,7 @@ ability:
   - Dexterity
   - Intelligence
 check_modifier: -1
+nwp_cost: "1"
 ---
 
 **Set Snares**

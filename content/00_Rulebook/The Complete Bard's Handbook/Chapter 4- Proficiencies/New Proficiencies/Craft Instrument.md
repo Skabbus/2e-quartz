@@ -9,6 +9,7 @@ class_group:
 ability:
   - Dexterity
 check_modifier: -2
+nwp_cost: "2"
 ---
 **Craft Instrument**
 

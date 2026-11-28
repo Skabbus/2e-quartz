@@ -7,6 +7,7 @@ class_group:
   - Warrior
 ability: Intelligence
 check_modifier: -2
+nwp_cost: "2"
 ---
 
 **Armorer**

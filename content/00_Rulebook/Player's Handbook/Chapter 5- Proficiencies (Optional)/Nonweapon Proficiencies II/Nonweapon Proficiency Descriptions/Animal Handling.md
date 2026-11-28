@@ -7,6 +7,7 @@ class_group:
   - General
 check_modifier: -1
 ability: Wisdom
+nwp_cost: "1"
 ---
 
 **Animal Handling**

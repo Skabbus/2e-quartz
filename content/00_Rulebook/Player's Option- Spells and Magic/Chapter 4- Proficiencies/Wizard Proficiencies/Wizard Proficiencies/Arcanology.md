@@ -7,6 +7,7 @@ class_group: Wizard
 ability:
   - Intelligence
 check_modifier: -3
+nwp_cost: "1"
 ---
 
 **Arcanology**

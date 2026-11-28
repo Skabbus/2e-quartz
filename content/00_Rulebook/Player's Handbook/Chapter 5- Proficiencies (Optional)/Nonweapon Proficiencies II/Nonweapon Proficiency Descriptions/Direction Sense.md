@@ -7,6 +7,7 @@ class_group:
   - General
 ability: Wisdom
 check_modifier: 1
+nwp_cost: "1"
 ---
 
 **Direction Sense**
